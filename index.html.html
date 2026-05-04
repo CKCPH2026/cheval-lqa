@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Cheval Collection — LQA Platform 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#C9A84C;--g2:#E5CB7A;--g3:#8B6E2A;--gp:rgba(201,168,76,.10);--gg:rgba(201,168,76,.22);
+  --bg:#05060A;--s2:#0E1119;--s3:#141720;--s4:#1A1D28;
+  --cr:#EDE8DF;--c2:#C4BCAE;--mu:#6B6780;--br:rgba(201,168,76,.18);--b2:rgba(255,255,255,.06);
+  --gn:#3DBE74;--gnb:rgba(61,190,116,.10);--gnr:rgba(61,190,116,.24);
+  --rd:#CC4545;--rdb:rgba(204,69,69,.10);--rdr:rgba(204,69,69,.24);
+  --bl:#4C82CC;--tl:#38AABA;--am:#D49F38;--pu:#7B5EC4;--r:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--cr);overflow-x:hidden;}
+.amb{position:fixed;border-radius:50%;filter:blur(140px);pointer-events:none;z-index:0;}
+.a1{width:800px;height:600px;top:-200px;left:-250px;background:radial-gradient(circle,rgba(201,168,76,.06),transparent 65%);}
+.a2{width:600px;height:500px;bottom:-150px;right:-150px;background:radial-gradient(circle,rgba(76,130,204,.04),transparent 65%);}
+.ov{position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,6,10,.97);padding:1.5rem;overflow-y:auto;}
+.ov.h,.h{display:none!important;}
+#app{position:relative;z-index:10;min-height:100vh;display:flex;flex-direction:column;}
+.topnav{display:flex;align-items:center;justify-content:space-between;padding:.58rem 1.4rem;border-bottom:1px solid var(--b2);background:rgba(5,6,10,.96);backdrop-filter:blur(24px);position:sticky;top:0;z-index:200;gap:.35rem;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:.52rem;}
+.hex{width:28px;height:28px;flex-shrink:0;background:linear-gradient(135deg,var(--g3),var(--g),var(--g2));clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:.76rem;font-weight:700;color:var(--bg);}
+.bname{font-family:'Cormorant Garamond',serif;font-size:.88rem;font-weight:700;letter-spacing:.12em;color:var(--g);}
+.bsub{font-size:.41rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);}
+.navtabs{display:flex;gap:.04rem;flex-wrap:wrap;}
+.ntab{padding:.26rem .62rem;border-radius:6px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.58rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:transparent;color:var(--mu);transition:all .15s;}
+.ntab:hover{color:var(--cr);background:var(--s3);}
+.ntab.on{background:var(--gp);color:var(--g);border:1px solid var(--br);}
+.nav-r{display:flex;align-items:center;gap:.45rem;}
+.uav{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--g3),var(--g));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:.76rem;font-weight:700;color:var(--bg);flex-shrink:0;border:1.5px solid var(--br);}
+.uav.lg{width:32px;height:32px;font-size:.92rem;}
+.page{display:none;flex:1;padding:1.15rem 1.4rem 4rem;animation:pgIn .22s ease both;}
+.page.on{display:block;}
+@keyframes pgIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.pi{max-width:1240px;margin:0 auto;}
+.pgtit{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--cr);line-height:1.1;}
+.seclbl{font-size:.48rem;font-weight:700;letter-spacing:.27em;text-transform:uppercase;color:var(--g);display:flex;align-items:center;gap:.44rem;margin-bottom:.72rem;}
+.seclbl::after{content:'';flex:1;height:1px;background:var(--b2);}
+.card{background:var(--s2);border:1px solid var(--b2);border-radius:var(--r);padding:.98rem;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--br),transparent);}
+.card-g{border-color:var(--br);}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.72rem;}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.65rem;}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:.6rem;}
+.g5{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:.55rem;}
+.kpi{background:var(--s2);border:1px solid var(--b2);border-radius:var(--r);padding:.82rem .94rem;position:relative;overflow:hidden;transition:border-color .15s;}
+.kpi:hover{border-color:var(--br);}
+.kpi::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;border-radius:0 0 var(--r) var(--r);}
+.kg::after{background:linear-gradient(90deg,transparent,var(--g),transparent);}
+.kgn::after{background:linear-gradient(90deg,transparent,var(--gn),transparent);}
+.kbl::after{background:linear-gradient(90deg,transparent,var(--bl),transparent);}
+.ktl::after{background:linear-gradient(90deg,transparent,var(--tl),transparent);}
+.kam::after{background:linear-gradient(90deg,transparent,var(--am),transparent);}
+.krd::after{background:linear-gradient(90deg,transparent,var(--rd),transparent);}
+.kpu::after{background:linear-gradient(90deg,transparent,var(--pu),transparent);}
+.kn{font-family:'Cormorant Garamond',serif;font-size:1.85rem;font-weight:700;line-height:1;}
+.kl{font-size:.49rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mu);margin-top:.16rem;}
+.kd{font-size:.55rem;margin-top:.1rem;}
+.pb-wrap{height:5px;background:var(--s4);border-radius:3px;overflow:hidden;}
+.pb{height:100%;border-radius:3px;transition:width .55s cubic-bezier(.4,0,.2,1);}
+.pb-meta{display:flex;justify-content:space-between;font-size:.5rem;color:var(--mu);margin-top:.14rem;}
+.btn{background:linear-gradient(135deg,var(--g3),var(--g),var(--g2));background-size:200%;color:var(--bg);font-family:'DM Sans',sans-serif;font-size:.64rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:.58rem 1.45rem;border-radius:7px;border:none;cursor:pointer;transition:background-position .4s,transform .13s,box-shadow .15s;box-shadow:0 4px 14px rgba(201,168,76,.18);}
+.btn:hover{background-position:100%;transform:translateY(-1px);box-shadow:0 6px 19px rgba(201,168,76,.26);}
+.btn:disabled{opacity:.3;cursor:not-allowed;transform:none;}
+.btn-o{background:transparent;border:1px solid var(--b2);color:var(--mu);font-family:'DM Sans',sans-serif;font-size:.62rem;font-weight:500;padding:.42rem .9rem;border-radius:7px;cursor:pointer;transition:all .15s;}
+.btn-o:hover{border-color:var(--br);color:var(--g);}
+.btn-sm{padding:.3rem .66rem;font-size:.56rem;}
+.btn-ic{width:23px;height:23px;border-radius:5px;border:1px solid var(--b2);background:var(--s3);color:var(--mu);font-size:.58rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0;}
+.btn-ic:hover{border-color:var(--rdr);color:var(--rd);}
+.w{width:100%;}
+.inp{width:100%;background:var(--s3);border:1px solid var(--b2);border-radius:7px;color:var(--cr);font-family:'DM Sans',sans-serif;font-size:.78rem;padding:.48rem .72rem;outline:none;transition:border-color .15s,box-shadow .15s;}
+.inp::placeholder{color:var(--mu);}
+.inp:focus{border-color:var(--g);box-shadow:0 0 0 3px var(--gg);}
+.sel{background:var(--s3);border:1px solid var(--b2);border-radius:6px;color:var(--cr);font-family:'DM Sans',sans-serif;font-size:.67rem;padding:.38rem .56rem;outline:none;cursor:pointer;}
+.chip{font-size:.49rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.13rem .46rem;border-radius:3px;}
+.cg{background:var(--gp);color:var(--g);border:1px solid var(--br);}
+.cgn{background:var(--gnb);color:var(--gn);border:1px solid var(--gnr);}
+.crd{background:var(--rdb);color:var(--rd);border:1px solid var(--rdr);}
+.cam{background:rgba(212,159,56,.12);color:var(--am);border:1px solid rgba(212,159,56,.25);}
+.cpu{background:rgba(123,94,196,.12);color:var(--pu);border:1px solid rgba(123,94,196,.25);}
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{font-size:.46rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--mu);padding:.42rem .64rem;text-align:left;border-bottom:1px solid var(--b2);white-space:nowrap;}
+.tbl td{font-size:.69rem;padding:.46rem .64rem;border-bottom:1px solid rgba(255,255,255,.02);vertical-align:middle;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:rgba(255,255,255,.01);}
+.fx{display:flex;align-items:center;gap:.46rem;}
+.fxb{display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap;}
+.fxc{display:flex;flex-direction:column;gap:.36rem;}
+.modrow{display:flex;align-items:center;gap:.42rem;margin-bottom:.48rem;}
+.modrow:last-child{margin-bottom:0;}
+.modlbl{font-size:.63rem;min-width:168px;}
+.modpct{font-size:.63rem;font-weight:700;min-width:30px;text-align:right;}
+.modbarp{flex:1;}
+.qpw{height:4px;background:var(--s4);border-radius:2px;overflow:hidden;margin-bottom:.22rem;}
+.qpf{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--g3),var(--g2));transition:width .38s cubic-bezier(.4,0,.2,1);}
+.qpl{display:flex;justify-content:space-between;font-size:.5rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mu);margin-bottom:.68rem;}
+.tmr{display:flex;align-items:center;gap:.38rem;margin-bottom:.6rem;}
+.tmv{font-size:.74rem;font-weight:700;min-width:2.1em;font-variant-numeric:tabular-nums;color:var(--cr);}
+.tmv.hot{color:var(--rd);animation:bl .44s infinite alternate;}
+@keyframes bl{from{opacity:1}to{opacity:.2}}
+.tmtr{flex:1;height:3px;background:var(--s4);border-radius:2px;overflow:hidden;}
+.tmf{height:3px;border-radius:2px;transition:width 1s linear;background:linear-gradient(90deg,var(--gn),var(--g),var(--rd));background-size:300%;}
+.qcard{background:var(--s2);border:1px solid var(--b2);border-radius:var(--r);padding:1.3rem;position:relative;overflow:hidden;animation:cIn .28s cubic-bezier(.4,0,.2,1) both;max-width:700px;margin:0 auto;}
+.qcard::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--br),transparent);}
+@keyframes cIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.qcat{display:inline-block;background:var(--gp);border:1px solid var(--br);color:var(--g);font-size:.46rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;padding:.12rem .42rem;border-radius:3px;margin-bottom:.5rem;}
+.qtxt{font-family:'Cormorant Garamond',serif;font-size:clamp(.98rem,2.4vw,1.3rem);font-weight:600;line-height:1.4;color:var(--cr);margin-bottom:.88rem;}
+.opts{display:flex;flex-direction:column;gap:.34rem;}
+.opt{background:var(--s3);border:1px solid rgba(201,168,76,.07);border-radius:7px;padding:.58rem .78rem;cursor:pointer;display:flex;align-items:flex-start;gap:.5rem;text-align:left;transition:all .14s;}
+.opt:hover:not(:disabled){border-color:var(--br);transform:translateX(2px);}
+.opt:disabled{cursor:default;}
+.optk{width:19px;height:19px;border-radius:4px;background:var(--s2);border:1px solid var(--b2);display:flex;align-items:center;justify-content:center;font-size:.53rem;font-weight:700;color:var(--g);flex-shrink:0;}
+.optt{font-size:.7rem;color:var(--cr);line-height:1.3;flex:1;}
+.opt.ok{background:var(--gnb);border-color:var(--gn);}
+.opt.ok .optk{background:var(--gn);border-color:var(--gn);color:var(--bg);}
+.opt.ok .optt{color:var(--gn);}
+.opt.bad{background:var(--rdb);border-color:var(--rd);}
+.opt.bad .optk{background:var(--rd);border-color:var(--rd);color:#fff;}
+.opt.bad .optt{color:var(--rd);}
+.opt.dim{opacity:.17;}
+.expl{display:none;margin-top:.68rem;padding:.6rem .78rem;background:var(--s3);border-radius:7px;border-left:2px solid var(--g);font-size:.64rem;line-height:1.6;color:var(--mu);}
+.expl strong{color:var(--g);}
+.expl.on{display:block;}
+.nxtr{display:flex;justify-content:flex-end;margin-top:.78rem;}
+.nxtb{background:var(--g);color:var(--bg);font-family:'DM Sans',sans-serif;font-size:.61rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:.46rem 1.22rem;border-radius:6px;border:none;cursor:pointer;transition:all .14s;display:none;align-items:center;gap:.26rem;}
+.nxtb:hover{background:var(--g2);}
+.nxtb.on{display:flex;}
+.rescard{background:var(--s2);border:1px solid var(--br);border-radius:13px;padding:1.55rem;text-align:center;max-width:620px;margin:0 auto;position:relative;overflow:hidden;}
+.rescard::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--g),transparent);}
+.rinw{position:relative;margin:0 auto .82rem;width:120px;height:120px;}
+.rinw svg{transform:rotate(-90deg);}
+.rbg{fill:none;stroke:var(--s4);stroke-width:8;}
+.rfg{fill:none;stroke:url(#rg);stroke-width:8;stroke-linecap:round;stroke-dasharray:408;stroke-dashoffset:408;transition:stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1);}
+.rctr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.rnum{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--g);line-height:1;}
+.perfgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:.42rem;margin:.72rem 0;}
+.pc{background:var(--s3);border:1px solid var(--b2);border-radius:7px;padding:.5rem .24rem;text-align:center;}
+.pv{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;line-height:1;}
+.pl{font-size:.43rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-top:.1rem;}
+.revitem{display:flex;align-items:flex-start;gap:.42rem;background:var(--s3);border:1px solid var(--b2);border-radius:6px;padding:.44rem .62rem;}
+.revic{width:14px;height:14px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.5rem;margin-top:1px;}
+.revic.ok{background:var(--gnb);color:var(--gn);border:1px solid var(--gnr);}
+.revic.bad{background:var(--rdb);color:var(--rd);border:1px solid var(--rdr);}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:.82rem;margin:.72rem 0 1.05rem;}
+.podcol{display:flex;flex-direction:column;align-items:center;gap:.26rem;}
+.podname{font-size:.59rem;font-weight:600;color:var(--cr);text-align:center;max-width:66px;line-height:1.3;}
+.podscore{font-size:.48rem;color:var(--mu);}
+.podbar{width:54px;border-radius:4px 4px 0 0;}
+.podbar.p1{height:72px;background:linear-gradient(180deg,rgba(201,168,76,.5),rgba(201,168,76,.08));}
+.podbar.p2{height:46px;background:linear-gradient(180deg,rgba(196,188,174,.3),rgba(196,188,174,.03));}
+.podbar.p3{height:26px;background:linear-gradient(180deg,rgba(212,159,56,.3),rgba(212,159,56,.03));}
+.barchart{display:flex;align-items:flex-end;gap:3px;}
+.bcol{display:flex;flex-direction:column;align-items:center;flex:1;}
+.bbar{width:100%;border-radius:2px 2px 0 0;min-height:2px;}
+.blbl{font-size:.4rem;color:var(--mu);margin-top:2px;}
+.bval{font-size:.46rem;font-weight:600;margin-top:1px;}
+.mbr-row{display:flex;align-items:center;gap:.28rem;padding:.3rem 0;border-bottom:1px solid var(--b2);}
+.mbr-row:last-child{border-bottom:none;}
+.ainp{background:var(--s4);border:1px solid var(--b2);border-radius:5px;color:var(--cr);font-family:'DM Sans',sans-serif;font-size:.67rem;padding:.28rem .44rem;outline:none;transition:border-color .14s;}
+.ainp:focus{border-color:var(--g);}
+.ainp.nm{flex:1;max-width:100px;}
+.ainp.pw{flex:1;max-width:122px;}
+.addrow{width:100%;background:transparent;border:1px dashed var(--b2);color:var(--mu);font-family:'DM Sans',sans-serif;font-size:.59rem;padding:.3rem;border-radius:5px;cursor:pointer;transition:all .14s;margin-top:.38rem;}
+.addrow:hover{border-color:var(--br);color:var(--g);}
+.live-badge{display:inline-flex;align-items:center;gap:.24rem;background:rgba(61,190,116,.1);border:1px solid var(--gnr);color:var(--gn);font-size:.48rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.12rem .44rem;border-radius:3px;}
+.live-dot{width:5px;height:5px;border-radius:50%;background:var(--gn);animation:pulse 1.2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.75)}}
+/* Admin quiz detail */
+.quiz-detail-row{background:var(--s3);border:1px solid var(--b2);border-radius:8px;margin-bottom:.48rem;overflow:hidden;}
+.quiz-detail-header{display:flex;align-items:center;gap:.5rem;padding:.52rem .72rem;cursor:pointer;transition:background .14s;}
+.quiz-detail-header:hover{background:var(--s4);}
+.quiz-detail-body{display:none;padding:.52rem .72rem;border-top:1px solid var(--b2);}
+.quiz-detail-body.open{display:block;}
+.q-result-row{display:flex;align-items:flex-start;gap:.38rem;padding:.3rem 0;border-bottom:1px solid rgba(255,255,255,.02);}
+.q-result-row:last-child{border-bottom:none;}
+.q-ic{width:13px;height:13px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.48rem;margin-top:1px;}
+.q-ic.ok{background:var(--gnb);color:var(--gn);border:1px solid var(--gnr);}
+.q-ic.bad{background:var(--rdb);color:var(--rd);border:1px solid var(--rdr);}
+#toast{position:fixed;bottom:1.15rem;left:50%;transform:translateX(-50%) translateY(5px);background:var(--s4);border:1px solid var(--br);color:var(--cr);padding:.36rem .88rem;border-radius:7px;font-size:.62rem;font-weight:500;opacity:0;transition:all .24s;z-index:9000;pointer-events:none;white-space:nowrap;}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+.sep{height:1px;background:var(--b2);margin:.52rem 0;}
+.mt1{margin-top:.34rem;}.mt2{margin-top:.72rem;}.mb1{margin-bottom:.34rem;}.mb2{margin-bottom:.72rem;}
+.tg{color:var(--g);}.tgn{color:var(--gn);}.trd{color:var(--rd);}.tmu{color:var(--mu);}.tbl2{color:var(--bl);}.ttl{color:var(--tl);}.tam{color:var(--am);}
+.fw6{font-weight:600;}.fw7{font-weight:700;}
+.tsm{font-size:.65rem;}.txs{font-size:.54rem;}.tc{text-align:center;}
+.lbrand{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;letter-spacing:.13em;color:var(--g);}
+.ltag{font-size:.46rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);margin-top:.12rem;}
+.lhex{width:46px;height:46px;background:linear-gradient(135deg,var(--g3),var(--g),var(--g2));clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--bg);margin:0 auto .5rem;}
+.scrl::-webkit-scrollbar{width:3px;}.scrl::-webkit-scrollbar-track{background:var(--s2);}.scrl::-webkit-scrollbar-thumb{background:var(--br);border-radius:2px;}
+@media(max-width:600px){.topnav{padding:.48rem .8rem;}.page{padding:.88rem .78rem 3rem;}.card{padding:.86rem;}.ntab{font-size:.52rem;padding:.22rem .48rem;}}
+</style>
+</head>
+<body>
+<div class="amb a1"></div><div class="amb a2"></div>
+<div id="toast"></div>
+
+<!-- LOGIN -->
+<div id="ov-login" class="ov">
+  <div style="width:100%;max-width:435px;">
+    <div class="tc mb2"><div class="lhex">C</div><div class="lbrand">Cheval Collection</div><div class="ltag">LQA Training Platform · 2026</div></div>
+    <div class="card card-g mb1">
+      <div class="seclbl">Select Property</div>
+      <div class="fx mb2" style="gap:.38rem;">
+        <button id="ptCK"  class="btn-o w" onclick="setProp('CK')"  style="padding:.5rem;font-size:.64rem;">🏛 Cheval Knightsbridge</button>
+        <button id="ptCPH" class="btn-o w" onclick="setProp('CPH')" style="padding:.5rem;font-size:.64rem;">🏡 Cheval Phoenix House</button>
+      </div>
+      <div class="seclbl">Select Your Name</div>
+      <div id="mlist" class="scrl mb1" style="max-height:188px;overflow-y:auto;display:flex;flex-direction:column;gap:.2rem;"></div>
+      <div id="pw-wrap" class="h">
+        <input class="inp" id="pw-inp" type="password" placeholder="Enter your password…" style="margin-bottom:.2rem;" onkeydown="if(event.key==='Enter')doLogin()">
+        <div id="pw-err" style="font-size:.57rem;color:var(--rd);min-height:.78em;margin-bottom:.24rem;"></div>
+      </div>
+      <button class="btn w" id="loginbtn" onclick="doLogin()" disabled>Select your name to continue →</button>
+    </div>
+    <div class="tc mt1"><button class="btn-o btn-sm" onclick="showOv('ov-admin-login')">🔐 Admin Access</button></div>
+    <div class="txs tmu mt1 tc">Quiz unlocks at <strong class="tg">08:00</strong> daily · One attempt per person per day</div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div id="ov-admin-login" class="ov h">
+  <div style="width:100%;max-width:338px;">
+    <div class="tc mb2"><div class="lhex">🔐</div><div class="lbrand">Admin Access</div><div class="ltag">Cheval LQA Platform</div></div>
+    <div class="card card-g">
+      <div class="seclbl">Admin Password</div>
+      <input class="inp" id="adm-pw" type="password" placeholder="Enter admin password…" style="margin-bottom:.2rem;" onkeydown="if(event.key==='Enter')doAdminLogin()">
+      <div id="adm-pw-err" style="font-size:.57rem;color:var(--rd);min-height:.78em;margin-bottom:.32rem;"></div>
+      <div class="fx" style="gap:.38rem;"><button class="btn-o w" onclick="showOv('ov-login')">← Back</button><button class="btn w" onclick="doAdminLogin()">Unlock →</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- LOCKED -->
+<div id="ov-lock" class="ov h">
+  <div class="tc" style="max-width:278px;">
+    <div class="lhex" style="margin:0 auto .48rem;">C</div><div class="lbrand mb2">Cheval Collection</div>
+    <div style="font-size:2.5rem;">🔒</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:700;color:var(--cr);margin:.22rem 0;">Quiz Locked</div>
+    <div class="tsm tmu" style="line-height:1.6;margin:.16rem auto .48rem;">Unlocks at <strong class="tg">08:00</strong> every morning.</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:700;color:var(--g);line-height:1;margin:.38rem 0 .14rem;" id="lock-cd">00:00:00</div>
+    <div class="txs tmu mb2">Until quiz unlocks</div>
+    <div class="tsm tmu">Logged in as <strong style="color:var(--cr);" id="lock-n">—</strong></div>
+    <button class="btn-o mt2" onclick="showOv('ov-login')">← Back</button>
+  </div>
+</div>
+
+<!-- DONE -->
+<div id="ov-done" class="ov h">
+  <div class="tc" style="max-width:298px;">
+    <div class="lhex" style="margin:0 auto .48rem;">C</div><div class="lbrand mb2">Cheval Collection</div>
+    <div style="font-size:2.5rem;">✅</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:700;color:var(--cr);margin:.22rem 0;">Already Completed!</div>
+    <div class="tsm tmu" style="line-height:1.6;margin:.16rem auto .48rem;">Come back tomorrow at <strong class="tg">08:00</strong>.</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--g);margin:.38rem 0 .08rem;" id="done-sc">—</div>
+    <div class="txs tmu mb1" id="done-dt">—</div>
+    <div class="tsm tmu mb2">Logged in as <strong style="color:var(--cr);" id="done-n">—</strong></div>
+    <div class="fx" style="justify-content:center;gap:.38rem;flex-wrap:wrap;">
+      <button class="btn-o" onclick="showOv('ov-login')">← Switch</button>
+      <button class="btn" onclick="enterApp()">Dashboard →</button>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="h">
+  <nav class="topnav">
+    <div class="brand"><div class="hex">C</div><div><div class="bname">Cheval Collection</div><div class="bsub">LQA Training Platform · 2026</div></div></div>
+    <div class="navtabs">
+      <button class="ntab on" onclick="go('dashboard')">📊 Dashboard</button>
+      <button class="ntab"    onclick="go('quiz')">🎯 Daily Quiz</button>
+      <button class="ntab"    onclick="go('leaderboard')">🏆 Leaderboard</button>
+      <button class="ntab"    onclick="go('analytics')">📈 Analytics</button>
+      <button class="ntab h" id="admin-tab" onclick="go('admin')">🔐 Admin</button>
+    </div>
+    <div class="nav-r">
+      <div class="uav" id="top-av">A</div>
+      <div><div style="font-size:.68rem;font-weight:600;" id="top-nm">—</div><div style="font-size:.48rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g);" id="top-pr">—</div></div>
+      <button class="btn-o btn-sm" onclick="logOut()">Sign Out</button>
+    </div>
+  </nav>
+
+  <!-- DASHBOARD -->
+  <div class="page on" id="pg-dashboard"><div class="pi">
+    <div class="fxb mb2">
+      <div><div class="txs tmu mb1" id="greet-lbl">Good morning</div><div class="pgtit" id="greet-name">Welcome</div></div>
+      <div class="fx" style="gap:.38rem;" id="dash-top-r"></div>
+    </div>
+    <div class="g5 mb2" id="dash-kpis"></div>
+    <div class="g2 mb2">
+      <div class="card"><div class="seclbl">Accuracy by Category</div><div id="dash-cat"></div></div>
+      <div class="card"><div class="seclbl">Score History (last 7)</div><div id="dash-spark" style="height:66px;" class="mb1"></div><div id="dash-hist"></div></div>
+    </div>
+    <div class="card">
+      <div class="fxb mb1"><div class="seclbl" style="margin:0;flex:1;">Team Today</div><div class="live-badge"><span class="live-dot"></span>Live</div></div>
+      <div id="dash-team" style="overflow-x:auto;"></div>
+    </div>
+  </div></div>
+
+  <!-- QUIZ -->
+  <div class="page" id="pg-quiz"><div style="max-width:700px;margin:0 auto;">
+    <div id="q-lobby">
+      <div class="card card-g" style="text-align:center;padding:1.6rem;">
+        <div class="lhex" style="margin:0 auto .5rem;">C</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.48rem;font-weight:700;margin-bottom:.22rem;">Daily LQA Quiz</div>
+        <div id="q-chip" class="chip cg" style="display:inline-block;margin-bottom:.72rem;"></div>
+        <div class="tsm tmu" style="max-width:310px;margin:0 auto 1.05rem;line-height:1.65;">10 personalised questions · different every day · Pass: <strong class="tg">80%</strong></div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.42rem;max-width:330px;margin:0 auto 1.08rem;">
+          <div style="background:var(--s3);border:1px solid var(--b2);border-radius:7px;padding:.52rem .22rem;text-align:center;"><div class="kn tg" style="font-size:1.18rem;">10</div><div style="font-size:.44rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);">Questions</div></div>
+          <div style="background:var(--s3);border:1px solid var(--b2);border-radius:7px;padding:.52rem .22rem;text-align:center;"><div class="kn tg" style="font-size:1.18rem;">30s</div><div style="font-size:.44rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);">Per Q</div></div>
+          <div style="background:var(--s3);border:1px solid var(--b2);border-radius:7px;padding:.52rem .22rem;text-align:center;"><div class="kn tg" style="font-size:1.18rem;">80%</div><div style="font-size:.44rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);">Pass Mark</div></div>
+          <div style="background:var(--s3);border:1px solid var(--b2);border-radius:7px;padding:.52rem .22rem;text-align:center;"><div class="kn tg" style="font-size:1.18rem;">∞</div><div style="font-size:.44rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);">Unique</div></div>
+        </div>
+        <div id="q-lobby-cta"></div>
+      </div>
+    </div>
+    <div id="q-active" class="h">
+      <div class="fxb mb2"><div class="tsm tg fw7" id="q-prop-lbl"></div><div class="tsm tmu">Playing as <strong style="color:var(--cr);" id="q-player">—</strong></div></div>
+      <div class="qpw"><div class="qpf" id="qpf" style="width:0%"></div></div>
+      <div class="qpl"><span style="color:var(--g);" id="qpl-lbl">Q1 of 10</span><span id="qsc-lbl">Score: 0</span></div>
+      <div class="tmr"><span class="tsm tmu">⏱</span><span class="tmv" id="tmv">30</span><div class="tmtr"><div class="tmf" id="tmf" style="width:100%"></div></div></div>
+      <div class="qcard" id="qcard">
+        <div style="font-size:.44rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--g);margin-bottom:.36rem;" id="qnum">Question 1</div>
+        <div class="qcat" id="qcat">—</div>
+        <div class="qtxt" id="qtxt">—</div>
+        <div class="opts" id="opts"></div>
+        <div class="expl" id="expl"></div>
+        <div class="nxtr"><button class="nxtb" id="nxtb" onclick="nextQ()">Next →</button></div>
+      </div>
+    </div>
+    <div id="q-results" class="h">
+      <div class="rescard">
+        <svg style="position:absolute;width:0;height:0;"><defs><linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#8B6E2A"/><stop offset="100%" stop-color="#E5CB7A"/></linearGradient></defs></svg>
+        <div class="chip cg mb2" id="res-chip" style="display:inline-block;"></div>
+        <div class="rinw"><svg viewBox="0 0 140 140" width="140" height="140"><circle class="rbg" cx="70" cy="70" r="65"/><circle class="rfg" id="rfg" cx="70" cy="70" r="65"/></svg><div class="rctr"><div class="rnum" id="res-n">0</div><div style="font-size:.5rem;color:var(--mu);">/ 10</div></div></div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.2rem,3.5vw,1.75rem);font-weight:700;color:var(--cr);margin-bottom:.22rem;" id="res-tit">—</div>
+        <div class="chip" id="res-grade" style="display:inline-block;margin:.26rem auto .6rem;"></div>
+        <p style="font-size:.68rem;line-height:1.7;color:var(--mu);max-width:375px;margin:.24rem auto .85rem;" id="res-msg">—</p>
+        <div class="perfgrid" id="perf-grid"></div>
+        <div class="sep"></div>
+        <div class="seclbl mb1">Category Breakdown</div><div id="res-mod" class="mb2"></div>
+        <div class="sep"></div>
+        <div class="seclbl mb1">Question Review</div>
+        <div class="fxc" style="gap:.24rem;" id="rev-list"></div>
+        <div class="fx mt2" style="justify-content:center;flex-wrap:wrap;gap:.38rem;">
+          <button class="btn-o" onclick="go('leaderboard')">🏆 Leaderboard</button>
+          <button class="btn" onclick="go('dashboard')">Dashboard →</button>
+        </div>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- LEADERBOARD -->
+  <div class="page" id="pg-leaderboard"><div class="pi">
+    <div class="fxb mb2">
+      <div class="fx" style="gap:.5rem;"><div class="pgtit">Team Leaderboard</div><div class="live-badge"><span class="live-dot"></span>Live</div></div>
+      <div class="fx" style="gap:.3rem;flex-wrap:wrap;">
+        <select class="sel" id="lb-prop" onchange="renderLB()"><option value="all">All Properties</option><option value="CK">Cheval Knightsbridge</option><option value="CPH">Cheval Phoenix House</option></select>
+        <select class="sel" id="lb-per"  onchange="renderLB()"><option value="all">All Time</option><option value="today">Today</option><option value="week">This Week</option><option value="month">This Month</option></select>
+        <select class="sel" id="lb-sort" onchange="renderLB()"><option value="acc">Accuracy</option><option value="score">Avg Score</option><option value="speed">Speed</option><option value="streak">Streak</option></select>
+      </div>
+    </div>
+    <div class="g4 mb2" id="lb-kpis"></div>
+    <div class="card card-g mb2" style="padding:1.1rem;"><div class="seclbl">Top Performers</div><div class="podium" id="lb-podium"></div></div>
+    <div class="card"><div class="seclbl">Full Rankings</div>
+      <div style="overflow-x:auto;"><table class="tbl"><thead><tr>
+        <th>Rank</th><th>Name</th><th>Property</th><th>Avg Score</th><th>Accuracy</th>
+        <th>Avg Time/Q</th><th>Fastest</th><th>Streak</th><th>Attempts</th><th>Best</th><th>Pass Rate</th>
+      </tr></thead><tbody id="lb-body"></tbody></table></div>
+    </div>
+  </div></div>
+
+  <!-- ANALYTICS -->
+  <div class="page" id="pg-analytics"><div class="pi">
+    <div class="fxb mb2">
+      <div class="fx" style="gap:.5rem;"><div class="pgtit">Analytics</div><div class="live-badge"><span class="live-dot"></span>Live</div></div>
+      <select class="sel" id="an-prop" onchange="renderAN()"><option value="all">All Properties</option><option value="CK">CK</option><option value="CPH">CPH</option></select>
+    </div>
+    <div class="g4 mb2" id="an-kpis"></div>
+    <div class="g2 mb2">
+      <div class="card"><div class="seclbl">Category Accuracy — Team</div><div id="an-mod"></div></div>
+      <div class="card"><div class="seclbl">Score Distribution</div><div id="an-dist" style="height:82px;" class="mb1"></div></div>
+    </div>
+    <div class="card"><div class="seclbl">Member Performance</div>
+      <div style="overflow-x:auto;"><table class="tbl"><thead><tr>
+        <th>Member</th><th>Property</th><th>Attempts</th><th>Avg Score</th><th>Accuracy</th>
+        <th>Avg Time/Q</th><th>Fastest</th><th>Best</th><th>Pass Rate</th><th>Streak</th>
+      </tr></thead><tbody id="an-body"></tbody></table></div>
+    </div>
+  </div></div>
+
+  <!-- ADMIN -->
+  <div class="page" id="pg-admin"><div class="pi">
+    <div class="fxb mb2">
+      <div class="fx" style="gap:.5rem;"><div class="pgtit">🔐 Admin Panel</div><div class="live-badge"><span class="live-dot"></span>Live</div></div>
+      <div class="fx" style="gap:.3rem;flex-wrap:wrap;">
+        <select class="sel" id="adm-prop" onchange="renderAdmin()"><option value="all">All Properties</option><option value="CK">CK</option><option value="CPH">CPH</option></select>
+        <select class="sel" id="adm-period" onchange="renderAdmin()"><option value="all">All Time</option><option value="today">Today</option><option value="week">This Week</option><option value="month">This Month</option></select>
+      </div>
+    </div>
+    <!-- Downloads -->
+    <div class="card card-g mb2">
+      <div class="seclbl">📥 Download Results</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(182px,1fr));gap:.6rem;">
+        <div style="background:var(--s3);border:1px solid var(--b2);border-radius:8px;padding:.75rem;"><div class="fw7 tsm mb1">Daily Results</div><div class="txs tmu mb2" style="line-height:1.5;">Today's results — all members</div><button class="btn w btn-sm" onclick="dlResults('today')">⬇ Download Today CSV</button></div>
+        <div style="background:var(--s3);border:1px solid var(--b2);border-radius:8px;padding:.75rem;"><div class="fw7 tsm mb1">Weekly Results</div><div class="txs tmu mb2" style="line-height:1.5;">This week's results — all members</div><button class="btn w btn-sm" onclick="dlResults('week')">⬇ Download Week CSV</button></div>
+        <div style="background:var(--s3);border:1px solid var(--b2);border-radius:8px;padding:.75rem;"><div class="fw7 tsm mb1">Monthly Results</div><div class="txs tmu mb2" style="line-height:1.5;">This month's results — all members</div><button class="btn w btn-sm" onclick="dlResults('month')">⬇ Download Month CSV</button></div>
+        <div style="background:var(--s3);border:1px solid var(--b2);border-radius:8px;padding:.75rem;"><div class="fw7 tsm mb1">All Time + JSON</div><div class="txs tmu mb2" style="line-height:1.5;">Complete dataset all time</div><div class="fx" style="gap:.28rem;"><button class="btn w btn-sm" onclick="dlResults('all')">⬇ All CSV</button><button class="btn-o w btn-sm" onclick="dlJSON()">⬇ JSON</button></div></div>
+      </div>
+    </div>
+    <div class="g4 mb2" id="adm-kpis"></div>
+    <!-- Team management -->
+    <div class="g2 mb2">
+      <div class="card">
+        <div class="seclbl">🏛 Cheval Knightsbridge</div>
+        <div style="font-size:.5rem;color:var(--mu);margin-bottom:.5rem;">Admin can edit <strong class="tg">name</strong> and <strong class="tg">password</strong> only</div>
+        <div id="adm-ck"></div>
+        <button class="addrow" onclick="addMbr('CK')">+ Add Knightsbridge Member</button>
+      </div>
+      <div class="card">
+        <div class="seclbl">🏡 Cheval Phoenix House</div>
+        <div style="font-size:.5rem;color:var(--mu);margin-bottom:.5rem;">Admin can edit <strong class="tg">name</strong> and <strong class="tg">password</strong> only</div>
+        <div id="adm-cph"></div>
+        <button class="addrow" onclick="addMbr('CPH')">+ Add Phoenix House Member</button>
+      </div>
+    </div>
+    <!-- Summary table -->
+    <div class="card mb2">
+      <div class="fxb mb1"><div class="seclbl" style="margin:0;flex:1;">Results Summary — Filtered</div></div>
+      <div style="overflow-x:auto;max-height:320px;overflow-y:auto;" class="scrl">
+        <table class="tbl"><thead><tr>
+          <th>Date</th><th>Member</th><th>Property</th><th>Score</th><th>Accuracy</th>
+          <th>Avg Time/Q</th><th>Fastest</th><th>Pass/Fail</th><th>Duration</th><th>Detail</th>
+        </tr></thead><tbody id="adm-body"></tbody></table>
+      </div>
+    </div>
+    <!-- Full quiz detail per member -->
+    <div class="card mb2">
+      <div class="seclbl">📋 Full Quiz Detail — Every Attempt by Every Member</div>
+      <div class="fx mb2" style="gap:.3rem;flex-wrap:wrap;">
+        <select class="sel" id="adm-detail-prop" onchange="renderAdminDetail()"><option value="all">All Properties</option><option value="CK">CK</option><option value="CPH">CPH</option></select>
+        <select class="sel" id="adm-detail-period" onchange="renderAdminDetail()"><option value="all">All Time</option><option value="today">Today</option><option value="week">This Week</option><option value="month">This Month</option></select>
+        <input class="ainp" id="adm-search" placeholder="Search member…" oninput="renderAdminDetail()" style="width:140px;border-radius:5px;">
+      </div>
+      <div id="adm-detail-wrap"></div>
+    </div>
+    <!-- Per-member downloads -->
+    <div class="card">
+      <div class="seclbl">Download Individual Member Data</div>
+      <div class="g3" id="adm-dl-grid"></div>
+    </div>
+  </div></div>
+</div>
+
+<script>
+// ══════════════════════════════════
+// CONFIG
+// ══════════════════════════════════
+const QUIZ_HOUR=8, ADMIN_PW='ChevalAdmin2026!';
+const KEYS=['A','B','C','D'];
+const CATS=['Check-In Excellence','Check-Out Mastery','Emotional Intelligence','Guest Services'];
+const CAT_C=['#38AABA','#B45A6C','#C9A84C','#3DBE74'];
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;};
+const sl=k=>{try{const d=localStorage.getItem(k);return d?JSON.parse(d):null;}catch{return null;}};
+const ss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}};
+const SK={m:'chev_m_v6',r:'chev_r_v6'};
+
+const DEFAULTS=[
+  {id:'ck1',name:'Aksar',   prop:'CK', pw:'Aksar2026'},
+  {id:'ck2',name:'Daniel',  prop:'CK', pw:'Daniel2026'},
+  {id:'ck3',name:'Ibrahim', prop:'CK', pw:'Ibrahim2026'},
+  {id:'ck4',name:'Solene',  prop:'CK', pw:'Solene2026'},
+  {id:'ck5',name:'Thomas',  prop:'CK', pw:'Thomas2026'},
+  {id:'ck6',name:'Mustafa', prop:'CK', pw:'Mustafa2026'},
+  {id:'ck7',name:'Bryan',   prop:'CK', pw:'Bryan2026'},
+  {id:'ck8',name:'Turniy',  prop:'CK', pw:'Turniy2026'},
+  {id:'cp1',name:'Abishek', prop:'CPH',pw:'Abishek2026'},
+  {id:'cp2',name:'Ashwon',  prop:'CPH',pw:'Ashwon2026'},
+  {id:'cp3',name:'Miia',    prop:'CPH',pw:'Miia2026'},
+  {id:'cp4',name:'Sarah',   prop:'CPH',pw:'Sarah2026'},
+  {id:'cp5',name:'Cazan',   prop:'CPH',pw:'Cazan2026'},
+  {id:'cp6',name:'Rameez',  prop:'CPH',pw:'Rameez2026'},
+];
+
+const loadM=()=>sl(SK.m)||DEFAULTS;
+const saveM=m=>ss(SK.m,m);
+const loadR=()=>sl(SK.r)||{};
+const saveR=r=>ss(SK.r,r);
+const getRes=mid=>loadR()[`${mid}|${today()}`]||null;
+const setRes=(mid,obj)=>{const r=loadR();r[`${mid}|${today()}`]=obj;saveR(r);};
+const getMbrHist=mid=>Object.entries(loadR()).filter(([k])=>k.startsWith(mid+'|')).map(([k,v])=>({date:k.split('|')[1],...v})).sort((a,b)=>a.date.localeCompare(b.date));
+
+// ══════════════════════════════════
+// STATE
+// ══════════════════════════════════
+let P='CK',M=null,isAdmin=false;
+let Qs=[],curQ=0,sc=0,ans=[],qT=0,tmrID=null,tLeft=30;
+let autoRID=null;
+
+function startAuto(){stopAuto();autoRID=setInterval(()=>{const pg=PGS[Array.from(document.querySelectorAll('.ntab')).findIndex(t=>t.classList.contains('on'))];if(pg==='dashboard')renderDashTeam();else if(pg==='leaderboard')renderLB();else if(pg==='analytics')renderAN();else if(pg==='admin'){renderAdminSummary();renderAdminDetail();}},25000);}
+function stopAuto(){if(autoRID){clearInterval(autoRID);autoRID=null;}}
+
+// ══════════════════════════════════
+// OVERLAYS
+// ══════════════════════════════════
+const OVS=['ov-login','ov-admin-login','ov-lock','ov-done'];
+function showOv(id){OVS.forEach(x=>document.getElementById(x).classList.add('h'));document.getElementById('app').classList.add('h');document.getElementById(id)?.classList.remove('h');stopAuto();}
+function logOut(){M=null;isAdmin=false;stopAuto();showOv('ov-login');setProp('CK');}
+
+// ══════════════════════════════════
+// LOGIN
+// ══════════════════════════════════
+function setProp(p){
+  P=p;M=null;
+  ['CK','CPH'].forEach(x=>{const b=document.getElementById('pt'+x);b.style.borderColor=x===p?'var(--g)':'';b.style.color=x===p?'var(--g)':'';});
+  document.getElementById('loginbtn').disabled=true;
+  document.getElementById('loginbtn').textContent='Select your name to continue →';
+  document.getElementById('pw-wrap').classList.add('h');
+  document.getElementById('pw-inp').value='';
+  document.getElementById('pw-err').textContent='';
+  buildMlist();
+}
+
+function buildMlist(){
+  const w=document.getElementById('mlist');w.innerHTML='';
+  loadM().filter(m=>m.prop===P).forEach(m=>{
+    const res=getRes(m.id),taken=!!res;
+    const isSel=M?.id===m.id;
+    const row=document.createElement('div');
+    row.style.cssText=`display:flex;align-items:center;gap:.38rem;background:var(--s3);border:1px solid ${isSel?'var(--g)':'var(--b2)'};${isSel?'background:var(--gp);':''}border-radius:7px;padding:.38rem .62rem;transition:all .14s;${taken?'opacity:.54;':'cursor:pointer;'}`;
+    row.innerHTML=`<div class="uav" style="width:22px;height:22px;font-size:.65rem;">${m.name[0]}</div><div style="flex:1;"><div style="font-size:.72rem;font-weight:500;">${m.name}</div><div style="font-size:.49rem;color:var(--mu);">${m.prop==='CK'?'Cheval Knightsbridge':'Cheval Phoenix House'}</div></div><div class="chip ${taken?'cgn':'cg'}">${taken?`✓ ${res.score}/10`:'Ready'}</div>`;
+    row.onclick=()=>{
+      M=m;
+      document.querySelectorAll('#mlist>div').forEach(r=>{r.style.borderColor='var(--b2)';r.style.background='var(--s3)';});
+      row.style.borderColor='var(--g)';row.style.background='var(--gp)';
+      document.getElementById('pw-wrap').classList.remove('h');
+      document.getElementById('pw-inp').value='';document.getElementById('pw-err').textContent='';
+      document.getElementById('pw-inp').focus();
+      document.getElementById('loginbtn').disabled=false;
+      document.getElementById('loginbtn').textContent=taken?`View as ${m.name} →`:`Continue as ${m.name} →`;
+    };
+    w.appendChild(row);
+  });
+}
+
+function doLogin(){
+  if(!M)return;
+  const pw=document.getElementById('pw-inp').value;
+  if(pw!==M.pw){document.getElementById('pw-err').textContent='❌ Incorrect password — try again.';document.getElementById('pw-inp').value='';return;}
+  document.getElementById('pw-err').textContent='';
+  const res=getRes(M.id);
+  if(res){document.getElementById('done-n').textContent=M.name;document.getElementById('done-sc').textContent=`${res.score}/10`;document.getElementById('done-dt').textContent=`Completed: ${res.date}`;showOv('ov-done');return;}
+  if(new Date().getHours()<QUIZ_HOUR){document.getElementById('lock-n').textContent=M.name;showOv('ov-lock');startLockCd();return;}
+  enterApp();
+}
+
+function startLockCd(){const t=()=>{const n=new Date(),u=new Date();u.setHours(QUIZ_HOUR,0,0,0);if(n>=u){showOv('ov-login');return;}const d=u-n;document.getElementById('lock-cd').textContent=`${pad(Math.floor(d/3600000))}:${pad(Math.floor(d%3600000/60000))}:${pad(Math.floor(d%60000/1000))}`;};t();setInterval(t,1000);}
+
+function doAdminLogin(){
+  const pw=document.getElementById('adm-pw').value;
+  if(pw!==ADMIN_PW){document.getElementById('adm-pw-err').textContent='❌ Incorrect admin password.';return;}
+  isAdmin=true;M={id:'__admin',name:'Admin',prop:'ALL'};
+  OVS.forEach(x=>document.getElementById(x).classList.add('h'));
+  document.getElementById('app').classList.remove('h');
+  document.getElementById('top-av').textContent='A';
+  document.getElementById('top-nm').textContent='Admin';
+  document.getElementById('top-pr').textContent='All Properties';
+  document.getElementById('admin-tab').classList.remove('h');
+  startAuto();go('admin');
+}
+
+function enterApp(){
+  OVS.forEach(x=>document.getElementById(x).classList.add('h'));
+  document.getElementById('app').classList.remove('h');
+  document.getElementById('top-av').textContent=M.name[0];
+  document.getElementById('top-nm').textContent=M.name;
+  document.getElementById('top-pr').textContent=M.prop==='CK'?'Cheval Knightsbridge':'Cheval Phoenix House';
+  document.getElementById('admin-tab').classList.add('h');
+  startAuto();go('dashboard');
+}
+
+// ══════════════════════════════════
+// ROUTING
+// ══════════════════════════════════
+const PGS=['dashboard','quiz','leaderboard','analytics','admin'];
+function go(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.ntab').forEach((t,i)=>t.classList.toggle('on',PGS[i]===name));
+  document.getElementById('pg-'+name)?.classList.add('on');
+  ({dashboard:rDash,quiz:rQPage,leaderboard:renderLB,analytics:renderAN,admin:renderAdmin})[name]?.();
+}
+
+// ══════════════════════════════════
+// STATS ENGINE
+// ══════════════════════════════════
+function getMbrStats(mid){
+  const res=getMbrHist(mid);
+  if(!res.length)return{attempts:0,avgScore:0,accuracy:0,avgTime:0,fastest:30,streak:0,best:0,catAcc:{},passRate:0};
+  const a=res.flatMap(r=>r.answers||[]);
+  const accuracy=a.length?Math.round(a.filter(x=>x.correct).length/a.length*100):0;
+  const avgTime=a.length?Math.round(a.reduce((s,x)=>s+(x.ts||15),0)/a.length*10)/10:15;
+  const fastest=a.length?Math.round(Math.min(...a.map(x=>x.ts||30))*10)/10:30;
+  const avgScore=Math.round(res.reduce((s,r)=>s+r.score,0)/res.length*10)/10;
+  const best=Math.max(...res.map(r=>r.score));
+  const passRate=Math.round(res.filter(r=>r.score>=8).length/res.length*100);
+  let streak=0;const d=new Date();
+  for(let i=0;i<60;i++){const dk=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;if(loadR()[mid+'|'+dk])streak++;else if(i>0)break;d.setDate(d.getDate()-1);}
+  const catAcc={};CATS.forEach(c=>catAcc[c]={c:0,t:0});
+  a.forEach(x=>{if(catAcc[x.cat]){catAcc[x.cat].t++;if(x.correct)catAcc[x.cat].c++;}});
+  return{attempts:res.length,avgScore,accuracy,avgTime,fastest,streak,best,catAcc,passRate};
+}
+
+function getTeamStats(pf='all',per='all'){
+  return loadM().filter(m=>pf==='all'||m.prop===pf).map(m=>{
+    let rs=getMbrHist(m.id);
+    const base=getMbrStats(m.id);
+    if(per==='today')rs=rs.filter(r=>r.date===today());
+    else if(per==='week'){const c=new Date();c.setDate(c.getDate()-7);const cs=`${c.getFullYear()}-${pad(c.getMonth()+1)}-${pad(c.getDate())}`;rs=rs.filter(r=>r.date>=cs);}
+    else if(per==='month'){const pfix=`${new Date().getFullYear()}-${pad(new Date().getMonth()+1)}`;rs=rs.filter(r=>r.date.startsWith(pfix));}
+    if(!rs.length)return{member:m,attempts:0,avgScore:0,accuracy:0,avgTime:0,fastest:30,streak:base.streak,best:0,catAcc:{},passRate:0};
+    const a=rs.flatMap(r=>r.answers||[]);
+    const accuracy=a.length?Math.round(a.filter(x=>x.correct).length/a.length*100):0;
+    const avgTime=a.length?Math.round(a.reduce((s,x)=>s+(x.ts||15),0)/a.length*10)/10:0;
+    const fastest=a.length?Math.round(Math.min(...a.map(x=>x.ts||30))*10)/10:30;
+    const avgScore=Math.round(rs.reduce((s,r)=>s+r.score,0)/rs.length*10)/10;
+    const best=Math.max(...rs.map(r=>r.score));
+    const passRate=Math.round(rs.filter(r=>r.score>=8).length/rs.length*100);
+    const catAcc={};CATS.forEach(c=>catAcc[c]={c:0,t:0});
+    a.forEach(x=>{if(catAcc[x.cat]){catAcc[x.cat].t++;if(x.correct)catAcc[x.cat].c++;}});
+    return{member:m,attempts:rs.length,avgScore,accuracy,avgTime,fastest,streak:base.streak,best,catAcc,passRate};
+  });
+}
+
+// ══════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════
+function rDash(){
+  if(!M||M.id==='__admin'){go('admin');return;}
+  const s=getMbrStats(M.id),res=getRes(M.id);
+  const h=new Date().getHours();
+  document.getElementById('greet-lbl').textContent=h<12?'Good morning ·':h<17?'Good afternoon ·':'Good evening ·';
+  document.getElementById('greet-name').textContent=`Welcome back, ${M.name}`;
+  const doneToday=loadM().filter(m=>getRes(m.id)).length,total=loadM().length;
+  document.getElementById('dash-top-r').innerHTML=`<div class="live-badge"><span class="live-dot"></span>${doneToday}/${total} done today</div><div id="dash-cta"></div>`;
+  document.getElementById('dash-cta').innerHTML=res?`<div class="chip cgn">✓ ${res.score}/10 today</div>`:`<button class="btn" onclick="go('quiz')">Take Today's Quiz →</button>`;
+  document.getElementById('dash-kpis').innerHTML=`
+    <div class="kpi kg"><div class="kn tg">${s.accuracy}%</div><div class="kl">My Accuracy</div><div class="kd ${s.accuracy>=80?'tgn':'trd'}">${s.accuracy>=80?'▲ Above pass':'▼ Below pass'}</div></div>
+    <div class="kpi kgn"><div class="kn tgn">${s.avgScore}</div><div class="kl">Avg Score</div><div class="kd tmu">${s.attempts} attempts</div></div>
+    <div class="kpi kbl"><div class="kn tbl2">${s.avgTime}s</div><div class="kl">Avg Time/Q</div><div class="kd tmu">${s.fastest}s fastest</div></div>
+    <div class="kpi ktl"><div class="kn ttl">${s.streak}🔥</div><div class="kl">Day Streak</div><div class="kd tmu">Best: ${s.best}/10</div></div>
+    <div class="kpi kam"><div class="kn tam">${s.passRate}%</div><div class="kl">Pass Rate</div></div>`;
+  const hasD=Object.values(s.catAcc).some(c=>c.t>0);
+  document.getElementById('dash-cat').innerHTML=hasD?CATS.map((cat,i)=>{const d=s.catAcc[cat]||{c:0,t:0};const pct=d.t?Math.round(d.c/d.t*100):0;return`<div class="modrow"><div class="modlbl tsm">${cat}</div><div class="modbarp"><div class="pb-wrap"><div class="pb" style="width:${pct}%;background:${CAT_C[i]};"></div></div></div><div class="modpct tsm fw7" style="color:${CAT_C[i]};">${pct}%</div></div>`;}).join(''):'<div class="tsm tmu">No quiz data yet.</div>';
+  const hist=getMbrHist(M.id).slice(-7);
+  const sp=document.getElementById('dash-spark');
+  if(hist.length>=2){const sc2=hist.map(r=>r.score);const W=100,H=56;const pts=sc2.map((v,i)=>`${i/(sc2.length-1)*W},${H-(v/10)*H}`).join(' ');sp.innerHTML=`<svg viewBox="0 0 100 56" preserveAspectRatio="none" style="width:100%;height:56px;"><defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="var(--g)" stop-opacity=".26"/><stop offset="100%" stop-color="var(--g)" stop-opacity="0"/></linearGradient></defs><polygon points="${pts} ${W},${H} 0,${H}" fill="url(#sg)"/><polyline points="${pts}" fill="none" stroke="var(--g)" stroke-width="1.5" stroke-linejoin="round"/>${sc2.map((v,i)=>`<circle cx="${i/(sc2.length-1)*W}" cy="${H-(v/10)*H}" r="1.7" fill="${v>=8?'var(--gn)':v>=6?'var(--g)':'var(--rd)'}" />`).join('')}</svg>`;}
+  else sp.innerHTML='<div class="tsm tmu tc" style="padding:.68rem;">Take more quizzes to see your trend.</div>';
+  document.getElementById('dash-hist').innerHTML=hist.length?hist.slice().reverse().map(r=>`<div class="fx" style="border-bottom:1px solid var(--b2);padding:.28rem 0;"><div style="flex:1;"><div class="tsm">${r.date}</div></div><div class="fw7" style="color:${r.score>=8?'var(--gn)':r.score>=6?'var(--g)':'var(--rd)'};">${r.score}/10</div></div>`).join(''):'<div class="tsm tmu">No history yet.</div>';
+  renderDashTeam();
+}
+
+function renderDashTeam(){
+  if(!M||M.id==='__admin')return;
+  const team=getTeamStats('all','today').filter(s=>s.attempts>0);
+  if(!team.length){document.getElementById('dash-team').innerHTML='<div class="tsm tmu tc" style="padding:.78rem;">No team activity today yet.</div>';return;}
+  let h='<table class="tbl"><thead><tr><th>Member</th><th>Property</th><th>Score</th><th>Accuracy</th><th>Avg Time/Q</th><th>Status</th></tr></thead><tbody>';
+  team.sort((a,b)=>b.accuracy-a.accuracy).forEach(s=>{const isMe=s.member.id===M.id;h+=`<tr${isMe?' style="background:rgba(201,168,76,.04);"':''}><td class="fx" style="gap:.24rem;"><div class="uav" style="width:18px;height:18px;font-size:.52rem;">${s.member.name[0]}</div><span class="tsm">${s.member.name}${isMe?' <span class="chip cg" style="font-size:.36rem;">You</span>':''}</span></td><td><span class="chip ${s.member.prop==='CK'?'cg':'cgn'}">${s.member.prop}</span></td><td class="fw7 tg">${s.avgScore}/10</td><td class="fw7" style="color:${s.accuracy>=80?'var(--gn)':s.accuracy>=60?'var(--g)':'var(--rd)'};">${s.accuracy}%</td><td class="tbl2">${s.avgTime}s</td><td><span class="chip ${s.accuracy>=80?'cgn':'cam'}">${s.accuracy>=80?'✓ Pass':'Needs Work'}</span></td></tr>`;});
+  document.getElementById('dash-team').innerHTML=h+'</tbody></table>';
+}
+
+// ══════════════════════════════════
+// QUIZ
+// ══════════════════════════════════
+function hashStr(s){let h=0;for(const c of s)h=Math.imul(31,h)+c.charCodeAt(0)|0;return h>>>0;}
+function seededShuffle(arr,seed){const a=[...arr];let s=seed>>>0;for(let i=a.length-1;i>0;i--){s=(s*1664525+1013904223)>>>0;[a[i],a[s%(i+1)]]=[a[s%(i+1)],a[i]];}return a;}
+function getSeed(){return hashStr(M.id+today());}
+
+function rQPage(){
+  if(!M||M.id==='__admin')return;
+  const res=getRes(M.id);
+  document.getElementById('q-chip').textContent=`${M.prop} · ${M.prop==='CK'?'Cheval Knightsbridge':'Cheval Phoenix House'}`;
+  document.getElementById('q-lobby-cta').innerHTML=res?`<div class="chip cgn" style="display:inline-block;margin-bottom:.62rem;">✓ Completed today — ${res.score}/10</div><br><button class="btn-o" onclick="go('leaderboard')">🏆 View Leaderboard</button>`:`<button class="btn" onclick="startQ()">Start Today's Quiz →</button>`;
+  showSect('q-lobby');
+}
+const showSect=id=>{['q-lobby','q-active','q-results'].forEach(x=>document.getElementById(x).classList.add('h'));document.getElementById(id).classList.remove('h');};
+
+function startQ(){
+  const seed=getSeed();
+  Qs=seededShuffle([...QB],seed).slice(0,10).map((q,qi)=>{const s2=(seed+qi*7919)>>>0;const si=seededShuffle([0,1,2,3],s2);return{...q,opts:si.map(i=>q.opts[i]),ok:si.indexOf(q.ok)};});
+  curQ=0;sc=0;ans=[];
+  document.getElementById('q-prop-lbl').textContent=M.prop==='CK'?'Cheval Knightsbridge':'Cheval Phoenix House';
+  document.getElementById('q-player').textContent=M.name;
+  showSect('q-active');rQ();
+}
+function rQ(){
+  const q=Qs[curQ],tot=Qs.length;
+  const c=document.getElementById('qcard');c.style.animation='none';c.offsetHeight;c.style.animation='cIn .28s cubic-bezier(.4,0,.2,1) both';
+  document.getElementById('qpf').style.width=(curQ/tot*100)+'%';
+  document.getElementById('qpl-lbl').textContent=`Q${curQ+1} of ${tot}`;
+  document.getElementById('qsc-lbl').textContent=`Score: ${sc}`;
+  document.getElementById('qnum').textContent=`Question ${curQ+1}`;
+  document.getElementById('qcat').textContent=q.cat;
+  document.getElementById('qtxt').textContent=q.q;
+  const opts=document.getElementById('opts');opts.innerHTML='';
+  q.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<div class="optk">${KEYS[i]}</div><div class="optt">${o}</div>`;b.onclick=()=>pick(i);opts.appendChild(b);});
+  document.getElementById('expl').className='expl';
+  document.getElementById('nxtb').className='nxtb';
+  document.getElementById('nxtb').textContent=curQ===tot-1?'See Results →':'Next →';
+  startTmr();qT=Date.now();
+}
+function startTmr(){clearInterval(tmrID);tLeft=30;updTmr();tmrID=setInterval(()=>{tLeft--;updTmr();if(tLeft<=0){clearInterval(tmrID);timeUp();}},1000);}
+function updTmr(){const e=document.getElementById('tmv');e.textContent=tLeft;e.className='tmv'+(tLeft<=8?' hot':'');document.getElementById('tmf').style.width=(tLeft/30*100)+'%';}
+function timeUp(){const q=Qs[curQ];ans.push({q:q.q,cat:q.cat,correct:false,ans:q.opts[q.ok],ts:30,tout:true});lockOpts(q,-1);const e=document.getElementById('expl');e.innerHTML=`⏰ <strong>Time's up! </strong>${q.expl}`;e.classList.add('on');document.getElementById('nxtb').classList.add('on');}
+function pick(idx){clearInterval(tmrID);const ts=Math.min(Math.round((Date.now()-qT)/1000),30);const q=Qs[curQ];const ok=idx===q.ok;if(ok)sc++;ans.push({q:q.q,cat:q.cat,correct:ok,ans:q.opts[q.ok],ts});lockOpts(q,idx);const e=document.getElementById('expl');e.innerHTML=`${ok?'✅':'❌'} <strong>${ok?'Correct! ':'Not quite. '}</strong>${q.expl}`;e.classList.add('on');document.getElementById('qsc-lbl').textContent=`Score: ${sc}`;document.getElementById('nxtb').classList.add('on');}
+function lockOpts(q,chosen){document.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;b.className='opt '+(i===q.ok?'ok':i===chosen?'bad':'dim');});}
+function nextQ(){curQ++;if(curQ>=Qs.length)finQ();else rQ();}
+function finQ(){
+  clearInterval(tmrID);
+  const totalT=ans.reduce((s,a)=>s+(a.ts||15),0);
+  const avgT=Math.round(totalT/ans.length*10)/10;
+  const fastest=Math.round(Math.min(...ans.map(a=>a.ts||30))*10)/10;
+  const accuracy=Math.round(sc/Qs.length*100);
+  const obj={score:sc,accuracy,avgTime:avgT,fastest,answers:ans,date:today(),timeTaken:`${totalT}s`,ts:Date.now(),memberName:M.name,prop:M.prop};
+  setRes(M.id,obj);
+  rRes(obj);showSect('q-results');
+  toast('✓ Results saved — all statistics updated!');
+}
+function rRes(res){
+  document.getElementById('res-chip').textContent=`${M.prop} · ${M.prop==='CK'?'Cheval Knightsbridge':'Cheval Phoenix House'}`;
+  document.getElementById('res-n').textContent=res.score;
+  const pct=res.accuracy,circ=2*Math.PI*65;
+  setTimeout(()=>{const fg=document.getElementById('rfg');fg.style.strokeDasharray=circ;fg.style.strokeDashoffset=circ-(pct/100)*circ;},140);
+  let title,gc,gl,msg;
+  if(pct>=90){title=`Exceptional, ${M.name}!`;gc='cgn';gl='⭐ LQA Star';msg='Outstanding — mastery across all LQA standards.';}
+  else if(pct>=80){title=`Well done, ${M.name}!`;gc='cg';gl='✓ Passed';msg='You\'ve met the Cheval LQA pass standard. Keep it up!';}
+  else if(pct>=60){title=`Good effort, ${M.name}`;gc='cam';gl='📚 Almost There';msg='Review the LQA modules and retake tomorrow to pass.';}
+  else{title=`Keep going, ${M.name}`;gc='crd';gl='🔄 Training Required';msg='Focus on core LQA standards and speak with your team leader.';}
+  document.getElementById('res-tit').textContent=title;
+  const g=document.getElementById('res-grade');g.className='chip '+gc;g.textContent=gl;
+  document.getElementById('res-msg').textContent=msg;
+  document.getElementById('perf-grid').innerHTML=`<div class="pc"><div class="pv tg">${pct}%</div><div class="pl">Accuracy</div></div><div class="pc"><div class="pv tbl2">${res.avgTime}s</div><div class="pl">Avg Time/Q</div></div><div class="pc"><div class="pv tgn">${res.fastest}s</div><div class="pl">Fastest</div></div><div class="pc"><div class="pv ttl">${res.score}/10</div><div class="pl">Score</div></div>`;
+  document.getElementById('res-mod').innerHTML=CATS.map((cat,i)=>{const a=ans.filter(x=>x.cat===cat);if(!a.length)return'';const p=Math.round(a.filter(x=>x.correct).length/a.length*100);return`<div class="modrow"><div class="modlbl tsm">${cat}</div><div class="modbarp"><div class="pb-wrap"><div class="pb" style="width:${p}%;background:${CAT_C[i]};"></div></div></div><div class="modpct tsm fw7" style="color:${CAT_C[i]};">${p}%</div></div>`;}).join('');
+  const rl=document.getElementById('rev-list');rl.innerHTML='';
+  ans.forEach((a,i)=>{const d=document.createElement('div');d.className='revitem';d.innerHTML=`<div class="revic ${a.correct?'ok':'bad'}">${a.correct?'✓':'✗'}</div><div style="flex:1;"><div style="font-size:.62rem;font-weight:500;line-height:1.3;">Q${i+1}. ${a.q}</div>${!a.correct?`<div style="font-size:.54rem;color:var(--mu);margin-top:.08rem;">Correct: <span style="color:var(--gn);font-weight:600;">${a.ans}</span></div>`:''}<div style="font-size:.49rem;color:var(--mu);margin-top:.06rem;">⏱ ${a.ts}s · ${a.cat}${a.tout?' · Timed out':''}</div></div>`;rl.appendChild(d);});
+}
+
+// ══════════════════════════════════
+// LEADERBOARD
+// ══════════════════════════════════
+function renderLB(){
+  const pf=document.getElementById('lb-prop')?.value||'all';
+  const per=document.getElementById('lb-per')?.value||'all';
+  const srt=document.getElementById('lb-sort')?.value||'acc';
+  let stats=getTeamStats(pf,per);
+  if(srt==='acc')stats.sort((a,b)=>b.accuracy-a.accuracy||b.avgScore-a.avgScore);
+  else if(srt==='score')stats.sort((a,b)=>b.avgScore-a.avgScore);
+  else if(srt==='speed')stats.sort((a,b)=>a.avgTime-b.avgTime);
+  else if(srt==='streak')stats.sort((a,b)=>b.streak-a.streak);
+  const wd=stats.filter(s=>s.attempts>0);
+  const avgAcc=wd.length?Math.round(wd.reduce((a,s)=>a+s.accuracy,0)/wd.length):0;
+  const avgSc=wd.length?Math.round(wd.reduce((a,s)=>a+s.avgScore,0)/wd.length*10)/10:0;
+  const topStr=Math.max(...stats.map(s=>s.streak),0);
+  document.getElementById('lb-kpis').innerHTML=`<div class="kpi kg"><div class="kn tg">${wd.length}</div><div class="kl">Active</div></div><div class="kpi kgn"><div class="kn tgn">${avgAcc}%</div><div class="kl">Team Accuracy</div></div><div class="kpi kbl"><div class="kn tbl2">${avgSc}</div><div class="kl">Avg Score</div></div><div class="kpi ktl"><div class="kn ttl">${topStr}🔥</div><div class="kl">Top Streak</div></div>`;
+  const top3=wd.slice(0,3),order=[1,0,2],ht=['p2','p1','p3'],cr=['🥈','👑','🥉'];
+  let pH='';order.forEach((pos,slot)=>{const s=top3[pos];if(!s){pH+=`<div class="podcol"><div class="podbar ${ht[slot]}"></div></div>`;return;}pH+=`<div class="podcol"><div style="font-size:.8rem;">${cr[slot]}</div><div class="uav lg">${s.member.name[0]}</div><div class="podname">${s.member.name}</div><div class="podscore">${s.accuracy}% · ${s.avgScore}/10</div><div class="podbar ${ht[slot]}"></div></div>`;});
+  document.getElementById('lb-podium').innerHTML=pH||'<div class="tsm tmu tc" style="padding:.78rem;">No data yet!</div>';
+  const tb=document.getElementById('lb-body');tb.innerHTML='';
+  stats.forEach((s,rank)=>{
+    const isMe=M&&s.member.id===M.id;
+    const col=rank===0?'var(--g)':rank===1?'var(--c2)':rank===2?'var(--am)':'var(--mu)';
+    const tr=document.createElement('tr');if(isMe)tr.style.background='rgba(201,168,76,.04)';
+    tr.innerHTML=`<td><span style="font-family:'Cormorant Garamond',serif;font-size:.9rem;font-weight:700;color:${col};">${s.attempts?rank+1:'—'}</span></td><td><div class="fx" style="gap:.22rem;"><div class="uav" style="width:18px;height:18px;font-size:.52rem;">${s.member.name[0]}</div><span class="tsm">${s.member.name}${isMe?' <span class="chip cg" style="font-size:.36rem;">You</span>':''}</span></div></td><td><span class="chip ${s.member.prop==='CK'?'cg':'cgn'}">${s.member.prop}</span></td><td class="fw7 tg">${s.attempts?s.avgScore:'—'}</td><td class="fw7 ${s.accuracy>=80?'tgn':s.accuracy>=60?'tg':'trd'}">${s.attempts?s.accuracy+'%':'—'}</td><td class="tbl2">${s.attempts?s.avgTime+'s':'—'}</td><td class="tgn">${s.attempts?s.fastest+'s':'—'}</td><td>${s.streak?`🔥 ${s.streak}d`:'—'}</td><td class="tmu">${s.attempts}</td><td class="fw7">${s.attempts?s.best+'/10':'—'}</td><td><span class="chip ${s.passRate>=80?'cgn':s.passRate>=60?'cam':'crd'}">${s.attempts?s.passRate+'%':'—'}</span></td>`;
+    tb.appendChild(tr);
+  });
+  if(!stats.length)tb.innerHTML='<tr><td colspan="11" class="tc tmu" style="padding:1.1rem;">No data</td></tr>';
+}
+
+// ══════════════════════════════════
+// ANALYTICS
+// ══════════════════════════════════
+function renderAN(){
+  const pf=document.getElementById('an-prop')?.value||'all';
+  const stats=getTeamStats(pf,'all');
+  const mids=new Set(loadM().filter(m=>pf==='all'||m.prop===pf).map(m=>m.id));
+  const allR=loadR(),allAns=[],allAtt=[];
+  Object.entries(allR).forEach(([k,v])=>{const mid=k.split('|')[0];if(mids.has(mid)){allAtt.push({...v,mid,date:k.split('|')[1]});(v.answers||[]).forEach(a=>allAns.push({...a,mid}));}});
+  const wd=stats.filter(s=>s.attempts>0);
+  const avgAcc=wd.length?Math.round(wd.reduce((a,s)=>a+s.accuracy,0)/wd.length):0;
+  const avgSc=wd.length?Math.round(wd.reduce((a,s)=>a+s.avgScore,0)/wd.length*10)/10:0;
+  const passR=allAtt.length?Math.round(allAtt.filter(r=>r.score>=8).length/allAtt.length*100):0;
+  document.getElementById('an-kpis').innerHTML=`<div class="kpi kg"><div class="kn tg">${allAtt.length}</div><div class="kl">Total Attempts</div></div><div class="kpi kgn"><div class="kn tgn">${avgAcc}%</div><div class="kl">Team Accuracy</div></div><div class="kpi kbl"><div class="kn tbl2">${avgSc}</div><div class="kl">Avg Score</div></div><div class="kpi kam"><div class="kn tam">${passR}%</div><div class="kl">Pass Rate</div></div>`;
+  const cc={},ct={};CATS.forEach(c=>{cc[c]=0;ct[c]=0;});allAns.forEach(a=>{if(ct[a.cat]!==undefined){ct[a.cat]++;if(a.correct)cc[a.cat]++;}});
+  document.getElementById('an-mod').innerHTML=CATS.map((cat,i)=>{const t=ct[cat],c=cc[cat],pct=t?Math.round(c/t*100):0;return`<div class="modrow"><div class="modlbl tsm">${cat}</div><div class="modbarp"><div class="pb-wrap"><div class="pb" style="width:${pct}%;background:${CAT_C[i]};"></div></div></div><div class="modpct tsm fw7" style="color:${CAT_C[i]};">${pct}%</div></div>`;}).join('')||'<div class="tsm tmu">No data.</div>';
+  const dist=Array(11).fill(0);allAtt.forEach(r=>{if(r.score!=null)dist[r.score]++;});const maxD=Math.max(...dist,1);
+  document.getElementById('an-dist').innerHTML=`<div class="barchart" style="height:78px;align-items:flex-end;">${dist.map((n,s)=>`<div class="bcol"><div class="bval" style="color:${s>=8?'var(--gn)':s>=6?'var(--g)':'var(--rd)'};">${n||''}</div><div class="bbar" style="height:${Math.max(n?3:0,Math.round(n/maxD*60))}px;background:${s>=8?'var(--gn)':s>=6?'var(--g)':'var(--rd)'};"></div><div class="blbl">${s}</div></div>`).join('')}</div>`;
+  const tb=document.getElementById('an-body');tb.innerHTML='';
+  stats.forEach(s=>{const isMe=M&&s.member.id===M.id;const tr=document.createElement('tr');if(isMe)tr.style.background='rgba(201,168,76,.04)';tr.innerHTML=`<td><div class="fx" style="gap:.22rem;"><div class="uav" style="width:17px;height:17px;font-size:.5rem;">${s.member.name[0]}</div><span class="tsm">${s.member.name}${isMe?' <span class="chip cg" style="font-size:.36rem;">You</span>':''}</span></div></td><td><span class="chip ${s.member.prop==='CK'?'cg':'cgn'}">${s.member.prop}</span></td><td class="tmu">${s.attempts}</td><td class="fw7 ${s.avgScore>=8?'tgn':s.avgScore>=6?'tg':'trd'}">${s.attempts?s.avgScore:'—'}</td><td class="fw7 ${s.accuracy>=80?'tgn':s.accuracy>=60?'tg':'trd'}">${s.attempts?s.accuracy+'%':'—'}</td><td class="tbl2">${s.attempts?s.avgTime+'s':'—'}</td><td class="tgn">${s.attempts?s.fastest+'s':'—'}</td><td class="fw7">${s.attempts?s.best+'/10':'—'}</td><td><span class="chip ${s.passRate>=80?'cgn':s.passRate>=60?'cam':'crd'}">${s.attempts?s.passRate+'%':'—'}</span></td><td>${s.streak?`🔥 ${s.streak}d`:'—'}</td>`;tb.appendChild(tr);});
+  if(!stats.length)tb.innerHTML='<tr><td colspan="10" class="tc tmu" style="padding:1.1rem;">No data</td></tr>';
+}
+
+// ══════════════════════════════════
+// ADMIN
+// ══════════════════════════════════
+function renderAdmin(){
+  if(!isAdmin)return;
+  renderAdminStats();renderAdminTeam();renderAdminSummary();renderAdminDetail();renderAdminDLGrid();
+}
+
+function renderAdminStats(){
+  const rows=getFilteredRows(document.getElementById('adm-prop')?.value||'all',document.getElementById('adm-period')?.value||'all');
+  const passes=rows.filter(r=>r.score>=8).length;
+  const avgSc=rows.length?Math.round(rows.reduce((a,r)=>a+r.score,0)/rows.length*10)/10:0;
+  const avgAcc=rows.length?Math.round(rows.reduce((a,r)=>a+r.accuracy,0)/rows.length):0;
+  const uniqueM=new Set(rows.map(r=>r.mid)).size;
+  document.getElementById('adm-kpis').innerHTML=`<div class="kpi kg"><div class="kn tg">${rows.length}</div><div class="kl">Attempts</div></div><div class="kpi kgn"><div class="kn tgn">${passes}</div><div class="kl">Passes</div></div><div class="kpi kbl"><div class="kn tbl2">${avgSc}</div><div class="kl">Avg Score</div></div><div class="kpi kam"><div class="kn tam">${avgAcc}%</div><div class="kl">Avg Accuracy</div></div><div class="kpi kpu"><div class="kn" style="color:var(--pu);">${uniqueM}</div><div class="kl">Members Active</div></div>`;
+}
+
+function renderAdminTeam(){
+  ['CK','CPH'].forEach(prop=>{
+    const members=loadM(),wrap=document.getElementById('adm-'+prop.toLowerCase()),pm=members.filter(m=>m.prop===prop);
+    wrap.innerHTML='';
+    const hdr=document.createElement('div');
+    hdr.style.cssText='display:flex;gap:.28rem;padding-bottom:.24rem;border-bottom:1px solid var(--b2);margin-bottom:.18rem;';
+    hdr.innerHTML=`<div style="width:22px;"></div><div style="flex:1;font-size:.44rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mu);">NAME (editable)</div><div style="flex:1.2;font-size:.44rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mu);">PASSWORD (editable)</div><div style="width:23px;"></div>`;
+    wrap.appendChild(hdr);
+    pm.forEach(m=>{
+      const gi=members.findIndex(x=>x.id===m.id);
+      const row=document.createElement('div');row.className='mbr-row';
+      row.innerHTML=`<div class="uav" style="width:21px;height:21px;font-size:.6rem;flex-shrink:0;">${m.name[0]}</div><input class="ainp nm" value="${eH(m.name)}" placeholder="Name" title="Edit name" onchange="admName(${gi},this.value)"><input class="ainp pw" value="${eH(m.pw)}" placeholder="Password" title="Edit password" onchange="admPW(${gi},this.value)"><button class="btn-ic" onclick="admDel(${gi})" title="Remove">✕</button>`;
+      wrap.appendChild(row);
+    });
+  });
+}
+
+function renderAdminSummary(){
+  const rows=getFilteredRows(document.getElementById('adm-prop')?.value||'all',document.getElementById('adm-period')?.value||'all');
+  const tb=document.getElementById('adm-body');tb.innerHTML='';
+  rows.forEach(r=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td class="tsm">${r.date}</td><td class="fw6">${r.name}</td><td><span class="chip ${r.prop==='CK'?'cg':'cgn'}">${r.prop}</span></td><td class="fw7 tg">${r.score}/10</td><td class="fw7 ${r.accuracy>=80?'tgn':'trd'}">${r.accuracy}%</td><td class="tbl2">${r.avgTime||'—'}s</td><td class="tgn">${r.fastest||'—'}s</td><td><span class="chip ${r.score>=8?'cgn':'crd'}">${r.score>=8?'PASS':'FAIL'}</span></td><td class="tsm tmu">${r.timeTaken||'—'}</td><td><button class="btn-o btn-sm" onclick="scrollToDetail('${r.mid}','${r.date}')">View →</button></td>`;
+    tb.appendChild(tr);
+  });
+  if(!rows.length)tb.innerHTML='<tr><td colspan="10" class="tc tmu" style="padding:1.1rem;">No data for this filter</td></tr>';
+}
+
+function renderAdminDetail(){
+  const pf=document.getElementById('adm-detail-prop')?.value||'all';
+  const per=document.getElementById('adm-detail-period')?.value||'all';
+  const search=(document.getElementById('adm-search')?.value||'').toLowerCase();
+  const allR=loadR(),members=loadM(),mMap=Object.fromEntries(members.map(m=>[m.id,m]));
+  // Build all attempts
+  let rows=Object.entries(allR).map(([k,v])=>{const[mid,date]=k.split('|');const mbr=mMap[mid];if(!mbr)return null;return{mid,date,name:mbr.name,prop:mbr.prop,...v};}).filter(Boolean);
+  if(pf!=='all')rows=rows.filter(r=>r.prop===pf);
+  if(per==='today')rows=rows.filter(r=>r.date===today());
+  else if(per==='week'){const c=new Date();c.setDate(c.getDate()-7);const cs=`${c.getFullYear()}-${pad(c.getMonth()+1)}-${pad(c.getDate())}`;rows=rows.filter(r=>r.date>=cs);}
+  else if(per==='month'){const pfix=`${new Date().getFullYear()}-${pad(new Date().getMonth()+1)}`;rows=rows.filter(r=>r.date.startsWith(pfix));}
+  if(search)rows=rows.filter(r=>r.name.toLowerCase().includes(search)||r.prop.toLowerCase().includes(search));
+  rows.sort((a,b)=>b.date.localeCompare(a.date)||a.name.localeCompare(b.name));
+  const wrap=document.getElementById('adm-detail-wrap');
+  if(!rows.length){wrap.innerHTML='<div class="tsm tmu tc" style="padding:1rem;">No quiz attempts for this filter.</div>';return;}
+  wrap.innerHTML=rows.map((r,idx)=>{
+    const catAcc={};CATS.forEach(c=>catAcc[c]={c:0,t:0});
+    (r.answers||[]).forEach(a=>{if(catAcc[a.cat]){catAcc[a.cat].t++;if(a.correct)catAcc[a.cat].c++;}});
+    const catBar=CATS.map((cat,i)=>{const d=catAcc[cat];const pct=d.t?Math.round(d.c/d.t*100):0;return`<div class="modrow" style="margin-bottom:.3rem;"><div class="modlbl" style="font-size:.6rem;min-width:150px;">${cat}</div><div class="modbarp"><div class="pb-wrap"><div class="pb" style="width:${pct}%;background:${CAT_C[i]};"></div></div></div><div class="modpct" style="font-size:.6rem;color:${CAT_C[i]};">${pct}%</div></div>`;}).join('');
+    const qRows=(r.answers||[]).map((a,qi)=>`<div class="q-result-row"><div class="q-ic ${a.correct?'ok':'bad'}">${a.correct?'✓':'✗'}</div><div style="flex:1;"><div style="font-size:.6rem;font-weight:500;line-height:1.3;">Q${qi+1}. ${a.q}</div>${!a.correct?`<div style="font-size:.53rem;color:var(--mu);margin-top:.06rem;">Correct: <span style="color:var(--gn);font-weight:600;">${a.ans}</span></div>`:''}<div style="font-size:.48rem;color:var(--mu);margin-top:.05rem;">⏱ ${a.ts}s · ${a.cat}${a.tout?' · Timed out':''}</div></div></div>`).join('');
+    const uid=`qd-${idx}`;
+    return`<div class="quiz-detail-row" id="row-${r.mid}-${r.date}">
+      <div class="quiz-detail-header" onclick="toggleDetail('${uid}')">
+        <div class="uav" style="width:24px;height:24px;font-size:.7rem;flex-shrink:0;">${r.name[0]}</div>
+        <div style="flex:1;"><div style="font-size:.72rem;font-weight:600;">${r.name}</div><div style="font-size:.5rem;color:var(--mu);">${r.prop==='CK'?'Cheval Knightsbridge':'Cheval Phoenix House'} · ${r.date}</div></div>
+        <div class="fx" style="gap:.32rem;flex-wrap:wrap;">
+          <span class="chip ${r.score>=8?'cgn':'crd'}">${r.score>=8?'PASS':'FAIL'}</span>
+          <span class="fw7 tg" style="font-size:.72rem;">${r.score}/10</span>
+          <span style="font-size:.62rem;color:${r.accuracy>=80?'var(--gn)':'var(--rd)'};">${r.accuracy}%</span>
+          <span class="tbl2 tsm">⏱ ${r.avgTime}s avg</span>
+          <span class="tgn tsm">⚡ ${r.fastest}s fastest</span>
+          <span style="font-size:.55rem;color:var(--mu);">Total: ${r.timeTaken||'—'}</span>
+          <span style="font-size:.5rem;color:var(--mu);">▼</span>
+        </div>
+      </div>
+      <div class="quiz-detail-body" id="${uid}">
+        <div class="g2" style="margin-bottom:.6rem;">
+          <div><div style="font-size:.5rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--g);margin-bottom:.38rem;">Category Accuracy</div>${catBar}</div>
+          <div><div style="font-size:.5rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--g);margin-bottom:.38rem;">Performance Stats</div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:.32rem;">
+              <div style="background:var(--s4);border:1px solid var(--b2);border-radius:6px;padding:.42rem .5rem;"><div class="kn tg" style="font-size:1.2rem;">${r.score}/10</div><div class="kl" style="font-size:.44rem;">Score</div></div>
+              <div style="background:var(--s4);border:1px solid var(--b2);border-radius:6px;padding:.42rem .5rem;"><div class="kn tgn" style="font-size:1.2rem;">${r.accuracy}%</div><div class="kl" style="font-size:.44rem;">Accuracy</div></div>
+              <div style="background:var(--s4);border:1px solid var(--b2);border-radius:6px;padding:.42rem .5rem;"><div class="kn tbl2" style="font-size:1.2rem;">${r.avgTime}s</div><div class="kl" style="font-size:.44rem;">Avg Time/Q</div></div>
+              <div style="background:var(--s4);border:1px solid var(--b2);border-radius:6px;padding:.42rem .5rem;"><div class="kn tgn" style="font-size:1.2rem;">${r.fastest}s</div><div class="kl" style="font-size:.44rem;">Fastest Answer</div></div>
+            </div>
+          </div>
+        </div>
+        <div style="font-size:.5rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--g);margin-bottom:.38rem;">All 10 Questions — Full Detail</div>
+        ${qRows}
+        <div class="fx mt2" style="gap:.32rem;flex-wrap:wrap;">
+          <button class="btn-o btn-sm" onclick="dlSingleAttempt('${r.mid}','${r.name}','${r.date}')">⬇ Download This Attempt CSV</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleDetail(uid){const el=document.getElementById(uid);el.classList.toggle('open');}
+function scrollToDetail(mid,date){const el=document.getElementById(`row-${mid}-${date}`);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});const body=el.querySelector('.quiz-detail-body');if(body&&!body.classList.contains('open'))body.classList.add('open');};}
+
+function admName(i,v){const m=loadM();if(!v.trim())return;m[i].name=v.trim();saveM(m);buildMlist();renderAdminTeam();renderAdminDetail();toast('✓ Name updated');}
+function admPW(i,v){const m=loadM();if(!v.trim())return;m[i].pw=v.trim();saveM(m);toast('✓ Password updated');}
+function admDel(i){if(!confirm('Remove this member? Their quiz data will remain.'))return;const m=loadM();m.splice(i,1);saveM(m);renderAdmin();toast('✓ Member removed');}
+function addMbr(prop){const m=loadM();const id='m'+Date.now();const name='New Member';const pw=prop+Date.now().toString().slice(-4);m.push({id,name,prop,pw});saveM(m);renderAdmin();toast('✓ Added — edit name and password above');}
+function eH(s){return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function renderAdminDLGrid(){
+  document.getElementById('adm-dl-grid').innerHTML=loadM().map(m=>`<div class="card" style="padding:.65rem;text-align:center;"><div class="fw6 tsm mb1">${m.name}</div><div class="chip ${m.prop==='CK'?'cg':'cgn'} mb1">${m.prop}</div><button class="btn-o btn-sm w mt1" onclick="dlMember('${m.id}','${m.name}','today')">⬇ Today</button><button class="btn-o btn-sm w mt1" onclick="dlMember('${m.id}','${m.name}','week')">⬇ Week</button><button class="btn-o btn-sm w mt1" onclick="dlMember('${m.id}','${m.name}','all')">⬇ All Time</button></div>`).join('');
+}
+
+// ══════════════════════════════════
+// EXPORT
+// ══════════════════════════════════
+const esc=s=>{const st=String(s??'');return st.includes(',')||st.includes('"')||st.includes('\n')?`"${st.replace(/"/g,'""')}"`:st;};
+function getFilteredRows(pf,per){
+  const allR=loadR(),members=loadM(),mMap=Object.fromEntries(members.map(m=>[m.id,m]));
+  let rows=Object.entries(allR).map(([k,v])=>{const[mid,date]=k.split('|');const mbr=mMap[mid];if(!mbr)return null;return{mid,date,name:mbr.name,prop:mbr.prop,...v};}).filter(Boolean);
+  if(pf&&pf!=='all')rows=rows.filter(r=>r.prop===pf);
+  if(per==='today')rows=rows.filter(r=>r.date===today());
+  else if(per==='week'){const c=new Date();c.setDate(c.getDate()-7);const cs=`${c.getFullYear()}-${pad(c.getMonth()+1)}-${pad(c.getDate())}`;rows=rows.filter(r=>r.date>=cs);}
+  else if(per==='month'){const pfix=`${new Date().getFullYear()}-${pad(new Date().getMonth()+1)}`;rows=rows.filter(r=>r.date.startsWith(pfix));}
+  return rows.sort((a,b)=>b.date.localeCompare(a.date));
+}
+function buildCSV(rows){
+  const hdr=['Date','Member','Property','Score','Accuracy %','Avg Time/Q (s)','Fastest (s)','Pass/Fail','Duration',...CATS.map(c=>c+' Acc%'),...Array.from({length:10},(_,i)=>[`Q${i+1} Result`,`Q${i+1} Time(s)`,`Q${i+1} Question`,`Q${i+1} Correct Answer`]).flat()];
+  const csvR=[hdr.map(esc).join(',')];
+  rows.forEach(r=>{
+    const ca={};CATS.forEach(c=>ca[c]={c:0,t:0});
+    (r.answers||[]).forEach(a=>{if(ca[a.cat]){ca[a.cat].t++;if(a.correct)ca[a.cat].c++;}});
+    const cp=CATS.map(c=>{const d=ca[c];return d.t?Math.round(d.c/d.t*100):'';});
+    const qc=[];for(let i=0;i<10;i++){const a=(r.answers||[])[i];qc.push(a?(a.correct?'Correct':'Wrong'):'');qc.push(a?(a.ts??''):'');qc.push(a?a.q:'');qc.push(a?a.ans:'');}
+    csvR.push([r.date,r.name,r.prop,r.score,r.accuracy,r.avgTime,r.fastest,r.score>=8?'PASS':'FAIL',r.timeTaken,...cp,...qc].map(esc).join(','));
+  });
+  return csvR.join('\n');
+}
+function dlCSV(csv,fn){const b=new Blob([csv],{type:'text/csv'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fn;a.click();URL.revokeObjectURL(u);}
+function dlResults(period){const rows=getFilteredRows('all',period);if(!rows.length){toast('No data for this period');return;}const L=period==='today'?'Daily':period==='week'?'Weekly':period==='month'?'Monthly':'AllTime';dlCSV(buildCSV(rows),`Cheval_LQA_${L}_${today()}.csv`);toast(`✓ ${L} CSV downloaded — ${rows.length} records`);}
+function dlMember(mid,name,period){const mMap=Object.fromEntries(loadM().map(m=>[m.id,m]));let rows=Object.entries(loadR()).filter(([k])=>k.startsWith(mid+'|')).map(([k,v])=>({mid,date:k.split('|')[1],name,prop:mMap[mid]?.prop||'',...v}));if(period==='today')rows=rows.filter(r=>r.date===today());else if(period==='week'){const c=new Date();c.setDate(c.getDate()-7);const cs=`${c.getFullYear()}-${pad(c.getMonth()+1)}-${pad(c.getDate())}`;rows=rows.filter(r=>r.date>=cs);}if(!rows.length){toast('No data for this period');return;}const L=period==='today'?'Today':period==='week'?'Week':'All';dlCSV(buildCSV(rows),`Cheval_${name.replace(/\s+/g,'_')}_${L}_${today()}.csv`);toast(`✓ ${name} (${L}) downloaded`);}
+function dlSingleAttempt(mid,name,date){const allR=loadR();const key=`${mid}|${date}`;const v=allR[key];if(!v){toast('No data found');return;}const mMap=Object.fromEntries(loadM().map(m=>[m.id,m]));const row={mid,date,name,prop:mMap[mid]?.prop||'',...v};dlCSV(buildCSV([row]),`Cheval_${name.replace(/\s+/g,'_')}_${date}.csv`);toast(`✓ ${name} (${date}) downloaded`);}
+function dlJSON(){const b=new Blob([JSON.stringify({exportDate:new Date().toISOString(),members:loadM().map(({pw,...m})=>m),results:loadR()},null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=`Cheval_LQA_${today()}.json`;a.click();URL.revokeObjectURL(u);toast('✓ JSON exported');}
+
+// ══════════════════════════════════
+// TOAST
+// ══════════════════════════════════
+let _t;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(_t);_t=setTimeout(()=>t.classList.remove('on'),2600);}
+
+// ══════════════════════════════════
+// QUESTION BANK — 32 Questions
+// Seeded per member+date = unique 10 per person each day
+// ══════════════════════════════════
+const QB=[
+  {cat:'Check-In Excellence',q:'A VIP guest arrives 4 hours before their room is ready. What is the ideal LQA response?',opts:['Tell them to come back later','Apologise, offer complimentary refreshments in the lounge, store luggage and notify them personally the moment the room is ready','Upgrade them to any room without consulting management','Ask them to wait in the lobby'],ok:1,expl:'LQA standard: acknowledge the inconvenience, offer tangible comfort, secure luggage and set a precise expectation with a personal follow-up.'},
+  {cat:'Emotional Intelligence',q:'A guest becomes visibly upset after an unexpected charge on their bill. Which approach best demonstrates emotional intelligence?',opts:['Call security immediately','Defend the charge by citing hotel policy','Listen without interrupting, acknowledge frustration, apologise sincerely and review the charge calmly','Tell the guest to email the accounts department'],ok:2,expl:'The LEARN model begins with listening and empathy. Acknowledging feelings first de-escalates and builds trust before any problem-solving.'},
+  {cat:'Check-Out Mastery',q:'A guest disputes a £45 minibar charge they say they did not consume. How should you handle this?',opts:['Tell the guest the charge is final','Remove the charge immediately without investigating','Apologise, call housekeeping to verify and offer to remove it pending confirmation','Ask the guest to prove it'],ok:2,expl:'Never dismiss or blindly accept a disputed charge. Verify with the appropriate department and keep the guest informed throughout.'},
+  {cat:'Guest Services',q:'A guest asks for an anniversary dinner recommendation. What is the LQA-standard response?',opts:['Hand them a generic leaflet','Suggest only the hotel restaurant','Recommend 2–3 tailored restaurants, offer to make the reservation and note any special arrangements','Tell them to check TripAdvisor'],ok:2,expl:'World-class concierge service is personalised and proactive. Pre-arranging a celebration element transforms a transaction into a lasting memory.'},
+  {cat:'Emotional Intelligence',q:'You notice a colleague becoming flustered during a busy check-in rush. What is the most appropriate action?',opts:['Leave them to manage alone','Take over without asking — this may embarrass them','Catch their eye, give a reassuring nod and quietly offer to assist when you are free','Report to the manager immediately'],ok:2,expl:'Emotional intelligence includes team awareness. A quiet offer maintains colleague confidence while relieving pressure.'},
+  {cat:'Check-In Excellence',q:'What does LQA-standard personalisation at check-in primarily rely on?',opts:['Complimenting all guests on their appearance','Reviewing the guest\'s preference history and CRM profile in advance to prepare a tailored welcome','Offering every guest a free upgrade regardless of availability','Asking guests to fill in a preferences form at the desk'],ok:1,expl:'LQA personalisation is data-driven. The guest\'s CRM profile — preferences, dietary needs and occasions — must be reviewed before arrival.'},
+  {cat:'Guest Services',q:'A guest says their room was "a bit noisy last night." What is the correct LQA response?',opts:['Apologise briefly and move on','Tell the guest all rooms can have some noise','Thank the guest, apologise sincerely, investigate, offer a goodwill gesture and record the feedback','Ask why they did not call reception during the night'],ok:2,expl:'Every piece of guest feedback is a gift. A goodwill gesture turns a complaint into a loyalty moment.'},
+  {cat:'Check-Out Mastery',q:'Which best describes an LQA-standard farewell at check-out?',opts:['"Thanks, goodbye." — brief and efficient','Using the guest\'s name, thanking sincerely, referencing something personal from their stay and warmly inviting them to return','Asking the guest to complete a survey before leaving','Handing the receipt without verbal interaction'],ok:1,expl:'The departure is the last impression. A personalised, warm farewell using the guest\'s name drives loyalty and positive word-of-mouth.'},
+  {cat:'Emotional Intelligence',q:'A guest from a different culture seems uncomfortable with your informal greeting style. What should you do?',opts:['Continue — consistency is important','Immediately adapt your tone and formality to mirror the guest\'s cues while maintaining warmth','Ask the guest what greeting style they prefer','Refer the guest to a senior team member'],ok:1,expl:'Cultural intelligence requires real-time adaptation. Read body language and formality cues, and adjust fluidly without losing warmth.'},
+  {cat:'Guest Services',q:'A guest mentions they had a wonderful stay at check-out. This is the ideal moment to:',opts:['Simply thank them and process checkout quickly','Naturally invite them to share their experience on TripAdvisor or Google, explaining how much feedback means to the team','Offer them a 50% discount immediately','Tell them the hotel manager will be pleased'],ok:1,expl:'A happy guest at checkout is the perfect moment for a review invitation. Authenticity matters — explain how reviews genuinely help the team.'},
+  {cat:'Check-In Excellence',q:'When checking in a repeat guest, which action best reflects LQA personalisation?',opts:['Process check-in exactly as for any new guest','Greet them by name, reference their previous stay and ensure the room matches their known preferences','Offer a complimentary upgrade on every return visit','Ask them to fill out a preferences form at the desk'],ok:1,expl:'Repeat guests expect to feel remembered. Using their name and having preferences pre-applied shows Cheval treats every guest as an individual.'},
+  {cat:'Emotional Intelligence',q:'A team member is visibly stressed at the start of their shift. What is the most emotionally intelligent response?',opts:['Ignore it — personal issues should not affect the workplace','Check in privately, offer a brief supportive word and let them know you are available','Tell the manager immediately the colleague is unfit for duty','Give them more tasks to keep them focused'],ok:1,expl:'Emotional intelligence means recognising emotional states and responding with empathy. A quiet private check-in supports wellbeing and team morale.'},
+  {cat:'Guest Services',q:'A guest requests a late check-out. Which is the most appropriate LQA-standard response?',opts:['Decline immediately','Agree to any time without checking availability','Check occupancy, offer the latest possible time and if unavailable provide luggage storage and lounge access','Tell the guest to ask housekeeping'],ok:2,expl:'Late checkout requests require flexibility within operational constraints. Always check before responding and provide genuine alternatives.'},
+  {cat:'Check-Out Mastery',q:'A guest believes their room rate differs from what they booked. What should you do first?',opts:['Tell them the rate is correct and final','Immediately reduce the rate to avoid conflict','Calmly acknowledge their concern, review the reservation confirmation together and investigate before any adjustments','Ask them to contact reservations by email'],ok:2,expl:'Never dismiss or immediately concede a rate dispute. Review the booking confirmation together and investigate calmly before acting.'},
+  {cat:'Check-In Excellence',q:'A guest arrives and mentions it is their honeymoon — they did not pre-notify. What is the ideal response?',opts:['Congratulate them and continue normal check-in','Inform them special arrangements require advance notice','Congratulate them warmly, note the occasion on their profile and coordinate a surprise amenity as quickly as possible','Offer them a discount on future bookings'],ok:2,expl:'Special occasions discovered at check-in are opportunities. A small surprise elevates an ordinary arrival into a lifelong memory.'},
+  {cat:'Guest Services',q:'A guest complains their room was not ready at check-in time despite having a confirmed booking. What should you do?',opts:['Apologise and ask them to wait with no offer','Offer a sincere apology, complimentary drink, a realistic wait time and upgrade if possible','Give them another room regardless of their preferences','Explain that room readiness is housekeeping\'s responsibility'],ok:1,expl:'When a confirmed booking cannot be immediately fulfilled, LEARN applies. Tangible comfort and proactive resolution maintains trust.'},
+  {cat:'Check-In Excellence',q:'What is the correct LQA-standard greeting when a guest arrives at the front desk?',opts:['Wait for the guest to speak first','Make eye contact, smile warmly, greet by name if known and welcome them with genuine enthusiasm','Give a brief nod and begin processing check-in immediately','Say hello and immediately ask for their booking reference'],ok:1,expl:'LQA requires a proactive, personalised greeting. Eye contact, warmth and using the guest\'s name are all essential elements.'},
+  {cat:'Check-Out Mastery',q:'A guest in a hurry needs to check out quickly but has several charges to review. How should you manage this?',opts:['Rush through without explaining charges','Tell the guest to review the folio online later','Acknowledge their time pressure, give a concise summary of key charges, confirm email for an e-receipt and complete checkout efficiently','Ask them to return when they have more time'],ok:2,expl:'LQA check-out adapts to the guest\'s needs. Acknowledging time pressure while maintaining accuracy and warmth is true service excellence.'},
+  {cat:'Emotional Intelligence',q:'A guest is being verbally aggressive due to a misunderstanding about their booking. How should you respond?',opts:['Match their energy to assert authority','Ask them to lower their voice or you will call security','Remain calm, lower your own voice slightly, listen fully and focus on finding a solution','Immediately involve a manager to deflect the situation'],ok:2,expl:'De-escalation requires a calm, non-defensive stance. Listening actively and focusing on solutions is the LQA standard.'},
+  {cat:'Guest Services',q:'A guest asks for activity recommendations for their children. What is the ideal response?',opts:['Direct them to the hotel website','Provide a personalised list of age-appropriate activities, offer to make bookings and mention in-hotel family amenities','Tell them the concierge will help when available','Give them a standard leaflet'],ok:1,expl:'Anticipatory service means knowing what guests need and delivering it proactively — personalised recommendations and booking assistance included.'},
+  {cat:'Check-In Excellence',q:'A large group arrives simultaneously at the desk. What is the LQA-compliant approach?',opts:['Process each guest individually with no queue management','Acknowledge all guests immediately, assign team members, offer welcome drinks and communicate wait times clearly','Ask the group to return in 30 minutes','Direct everyone to the lobby without acknowledgment'],ok:1,expl:'High-volume arrivals require immediate acknowledgment, visible team coordination and proactive communication of wait times.'},
+  {cat:'Emotional Intelligence',q:'A guest appears extremely anxious at check-in — no eye contact, clipped responses. What is the best approach?',opts:['Process them quickly to reduce interaction','Ask them directly why they seem nervous','Slow down your pace, use a gentle tone, ask one simple question at a time and give them space to settle','Inform your manager immediately'],ok:2,expl:'Reading non-verbal cues is core to EQ. Adapting pace and tone creates a safe, welcoming environment for anxious guests.'},
+  {cat:'Check-Out Mastery',q:'What is the LQA-standard method for presenting the final folio to a guest?',opts:['Hand it over without comment','Email it without any verbal interaction','Present it calmly, highlight key charges, invite questions and thank the guest for choosing Cheval','Ask the guest to review it at the self-service kiosk'],ok:2,expl:'The folio presentation is a trust moment. Proactively walking through key charges prevents disputes and reinforces transparency.'},
+  {cat:'Guest Services',q:'A returning guest mentions a quiet high-floor preference that is not recorded in the system. What do you do?',opts:['Apologise and say nothing can be done','Tell them it was not recorded and move on','Apologise for the oversight, accommodate the request now and update the CRM profile immediately','Ask the guest to submit preferences online'],ok:2,expl:'Service recovery in preference gaps requires an immediate response and a system fix. Updating the profile ensures the issue does not recur.'},
+  {cat:'Check-In Excellence',q:'A guest complains about their last stay before check-in has even begun. How do you handle this?',opts:['Tell them to submit feedback via the website','Listen without interruption, thank them for the feedback, apologise sincerely and assure them this stay will exceed expectations','Pass them to your manager immediately','Begin check-in and address the complaint at the end'],ok:1,expl:'A complaint at arrival is a recovery opportunity. Listening first and committing to excellence sets the tone for the entire stay.'},
+  {cat:'Emotional Intelligence',q:'A colleague gives an incorrect answer to a guest in front of you. How do you handle this professionally?',opts:['Correct them loudly in front of the guest','Ignore it to avoid embarrassment','Smoothly provide the correct information without drawing attention to the error, then speak with your colleague privately after','Tell the guest your colleague was wrong'],ok:2,expl:'Handling colleague errors requires discretion. Correct the guest experience seamlessly first, then support your colleague privately.'},
+  {cat:'Check-Out Mastery',q:'A guest leaves without completing check-out and charges remain unsettled. What is the correct action?',opts:['Do nothing — they will notice eventually','Contact the guest immediately to demand payment','Follow hotel procedure: attempt to reach the guest politely by phone, note the situation and escalate to accounts as per policy','Charge the card on file without contacting the guest'],ok:2,expl:'Unpresented bill procedures must follow hotel policy. Polite guest contact first, then correct escalation — never unauthorised charges.'},
+  {cat:'Guest Services',q:'A guest approaches the desk looking upset but says "I\'m fine" when asked. What is the best approach?',opts:['Accept their answer and return to other tasks','Probe persistently until they share the issue','Acknowledge their response warmly, let them know you are available and keep a subtle watch on their wellbeing','Alert security in case the guest becomes difficult'],ok:2,expl:'Respecting a boundary while keeping the door open is emotionally intelligent. A non-intrusive offer often prompts guests to open up when ready.'},
+  {cat:'Check-In Excellence',q:'A business traveller mentions a tight schedule on arrival. How do you adapt?',opts:['Proceed with the full standard check-in regardless','Rush through without any personalisation','Acknowledge their schedule, prioritise speed, provide key information concisely and offer to arrange services digitally','Ask them to return during a quieter period'],ok:2,expl:'LQA service adapts to context. A business traveller values efficiency — deliver warmth and accuracy at pace without compromising quality.'},
+  {cat:'Emotional Intelligence',q:'During a quiet moment, you notice a junior colleague seems withdrawn and making small errors. What do you do?',opts:['Report them to the manager as underperforming','Ignore it — everyone has off days','Check in privately after your next interaction, ask if they are okay and offer support without pressure','Tell other colleagues you noticed they seem off'],ok:2,expl:'Proactive emotional support — offered privately and without pressure — builds psychological safety and helps colleagues recover before issues escalate.'},
+  {cat:'Guest Services',q:'A guest books a restaurant through you and then reports the experience was poor. How should you respond?',opts:['Tell them it is the restaurant\'s responsibility, not yours','Apologise briefly and move on','Apologise sincerely, take ownership of the recommendation, offer a goodwill gesture and note the restaurant feedback for future referrals','Ask the guest to write a review about the restaurant'],ok:2,expl:'When you make a recommendation, you share responsibility. Taking ownership and offering a gesture of goodwill upholds the LQA service standard.'},
+  {cat:'Check-Out Mastery',q:'During checkout a guest mentions they found a personal item left behind in the room. How should this be handled?',opts:['Ask them to go back to the room and retrieve it','Tell them lost and found is not your department','Thank the guest, immediately contact housekeeping, retrieve the item promptly and ensure it is returned securely','Log the item and tell the guest to email lost and found'],ok:2,expl:'Lost property must be handled with urgency and care. Immediate action and a professional handover protect both the guest and the hotel.'},
+];
+
+// BOOT
+if(!sl(SK.m))ss(SK.m,DEFAULTS);
+setProp('CK');
+showOv('ov-login');
+</script>
+</body>
+</html>
